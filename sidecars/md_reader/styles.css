@@ -334,26 +334,26 @@ html[data-reader-theme="atelier-print"] {
   --pm-hl-meta: #6e3d8a;
 
   --pm-c-note: #1c42b8;
-  --pm-c-note-bg: rgba(28, 66, 184, 0.05);
-  --pm-c-note-border: rgba(28, 66, 184, 0.22);
+  --pm-c-note-bg: rgba(28, 66, 184, 0.045);
+  --pm-c-note-border: rgba(28, 66, 184, 0.18);
   --pm-c-tip: #156f52;
-  --pm-c-tip-bg: rgba(21, 111, 82, 0.055);
-  --pm-c-tip-border: rgba(21, 111, 82, 0.22);
-  --pm-c-important: #6e3d8a;
-  --pm-c-important-bg: rgba(110, 61, 138, 0.055);
-  --pm-c-important-border: rgba(110, 61, 138, 0.22);
+  --pm-c-tip-bg: rgba(21, 111, 82, 0.045);
+  --pm-c-tip-border: rgba(21, 111, 82, 0.18);
+  --pm-c-important: #1c42b8;
+  --pm-c-important-bg: rgba(28, 66, 184, 0.045);
+  --pm-c-important-border: rgba(28, 66, 184, 0.2);
   --pm-c-warning: #9e5606;
-  --pm-c-warning-bg: rgba(196, 118, 18, 0.07);
-  --pm-c-warning-border: rgba(196, 118, 18, 0.26);
+  --pm-c-warning-bg: rgba(196, 118, 18, 0.06);
+  --pm-c-warning-border: rgba(196, 118, 18, 0.22);
   --pm-c-caution: #b92c14;
-  --pm-c-caution-bg: rgba(212, 60, 31, 0.065);
-  --pm-c-caution-border: rgba(212, 60, 31, 0.24);
+  --pm-c-caution-bg: rgba(212, 60, 31, 0.055);
+  --pm-c-caution-border: rgba(212, 60, 31, 0.22);
   --pm-c-example: #0e6f73;
-  --pm-c-example-bg: rgba(14, 111, 115, 0.055);
-  --pm-c-example-border: rgba(14, 111, 115, 0.22);
+  --pm-c-example-bg: rgba(14, 111, 115, 0.045);
+  --pm-c-example-border: rgba(14, 111, 115, 0.18);
   --pm-c-question: #855e12;
-  --pm-c-question-bg: rgba(168, 122, 24, 0.065);
-  --pm-c-question-border: rgba(168, 122, 24, 0.24);
+  --pm-c-question-bg: rgba(168, 122, 24, 0.055);
+  --pm-c-question-border: rgba(168, 122, 24, 0.2);
 }
 
 /* ==========================================================================
@@ -379,22 +379,22 @@ html[data-reader-theme="swiss-manual"] {
   --pm-h2-bar: #ff4d00;
   --pm-h3: #0052ff;
   --pm-h4: #3f4652;
-  --pm-border: #c5cad2;
-  --pm-border-strong: #121418;
+  --pm-border: #d5dae2;
+  --pm-border-strong: #bcc3cf;
   --pm-surface-rim: rgba(255, 255, 255, 0.9);
   --pm-grain-opacity: 0;
-  --pm-dock-bg: #121418;
-  --pm-dock-shadow: 4px 4px 0 rgba(18, 20, 24, 0.24);
-  --pm-inline-code-bg: #dde2ea;
-  --pm-inline-code-fg: #0f2247;
+  --pm-dock-bg: rgba(28, 32, 40, 0.95);
+  --pm-dock-shadow: 0 10px 28px rgba(18, 20, 24, 0.24);
+  --pm-inline-code-bg: #e3e7ee;
+  --pm-inline-code-fg: #1b283f;
   --pm-code-bg: #14171c;
   --pm-code-header-bg: #1c2028;
   --pm-code-fg: #eaedf2;
   --pm-quote-bg: #ffffff;
   --pm-mark-bg: #ffe45e;
   --pm-mark-fg: #121418;
-  --pm-shadow-sm: 2px 2px 0 rgba(18, 20, 24, 0.12);
-  --pm-shadow-md: 6px 6px 0 rgba(18, 20, 24, 0.18);
+  --pm-shadow-sm: 0 1px 3px rgba(18, 20, 24, 0.05);
+  --pm-shadow-md: 0 12px 32px rgba(18, 20, 24, 0.14);
   --pm-font-body: var(--pm-font-ui);
   --pm-font-heading: var(--pm-font-display);
 
@@ -408,31 +408,31 @@ html[data-reader-theme="swiss-manual"] {
   --pm-hl-meta: #c7a6ff;
 
   --pm-c-note: #0052ff;
-  --pm-c-note-bg: #edf3ff;
-  --pm-c-note-border: #121418;
-  --pm-c-tip: #0c8a5f;
-  --pm-c-tip-bg: #eaf7f2;
-  --pm-c-tip-border: #121418;
-  --pm-c-important: #6d28d9;
-  --pm-c-important-bg: #f3efff;
-  --pm-c-important-border: #121418;
-  --pm-c-warning: #b35900;
-  --pm-c-warning-bg: #fff5e3;
-  --pm-c-warning-border: #121418;
-  --pm-c-caution: #cc2900;
-  --pm-c-caution-bg: #ffede8;
-  --pm-c-caution-border: #121418;
-  --pm-c-example: #006c7a;
-  --pm-c-example-bg: #e7f6f8;
-  --pm-c-example-border: #121418;
-  --pm-c-question: #8f6300;
-  --pm-c-question-bg: #fff9e0;
-  --pm-c-question-border: #121418;
+  --pm-c-note-bg: #f1f5fe;
+  --pm-c-note-border: #c5d4f6;
+  --pm-c-tip: #0c7a55;
+  --pm-c-tip-bg: #eef7f3;
+  --pm-c-tip-border: #bddfd2;
+  --pm-c-important: #0052ff;
+  --pm-c-important-bg: #eff4ff;
+  --pm-c-important-border: #bfd0f7;
+  --pm-c-warning: #a85200;
+  --pm-c-warning-bg: #fff6e8;
+  --pm-c-warning-border: #e6cca0;
+  --pm-c-caution: #c42700;
+  --pm-c-caution-bg: #fff0ec;
+  --pm-c-caution-border: #e8bcb1;
+  --pm-c-example: #006675;
+  --pm-c-example-bg: #ecf6f8;
+  --pm-c-example-border: #b8d8de;
+  --pm-c-question: #8a5e00;
+  --pm-c-question-bg: #fcf6e3;
+  --pm-c-question-border: #e2d1a0;
 }
 
 /* ==========================================================================
-   World 3: Nocturne Lab (Warm Lamp-Lit Matte Dark)
-   Warm matte graphite with overhead desk-lamp glow, celadon mint & brushed gold
+   World 3: Nocturne Lab (Warm Lamp-Lit Matte Dark — Zero Green UI)
+   Warm matte graphite with overhead desk-lamp glow, brushed gold & steel blue
    ========================================================================== */
 html[data-reader-theme="nocturne-lab"] {
   --pm-desk-bg: #171715;
@@ -442,16 +442,16 @@ html[data-reader-theme="nocturne-lab"] {
   --pm-toolbar-bg: rgba(23, 23, 21, 0.93);
   --pm-fg: #eeece4;
   --pm-fg-muted: #9b988e;
-  --pm-accent: #5cd6a9;
-  --pm-accent-2: #e5b567;
-  --pm-accent-3: #7bb8eb;
-  --pm-accent-soft: rgba(92, 214, 169, 0.12);
-  --pm-accent-fg: #111916;
+  --pm-accent: #e2b164;
+  --pm-accent-2: #7eb0e8;
+  --pm-accent-3: #df836d;
+  --pm-accent-soft: rgba(226, 177, 100, 0.13);
+  --pm-accent-fg: #171612;
   --pm-h1: #f7f5ee;
   --pm-h1-rule: #34342f;
   --pm-h2: #f2f0e8;
-  --pm-h2-bar: #e5b567;
-  --pm-h3: #83ddba;
+  --pm-h2-bar: #e2b164;
+  --pm-h3: #a8c7ea;
   --pm-h4: #a7a49a;
   --pm-border: #2e2e2a;
   --pm-border-strong: #43433d;
@@ -459,13 +459,13 @@ html[data-reader-theme="nocturne-lab"] {
   --pm-grain-opacity: 0.028;
   --pm-dock-bg: rgba(30, 30, 27, 0.94);
   --pm-dock-shadow: 0 12px 34px rgba(0, 0, 0, 0.52), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
-  --pm-inline-code-bg: #262b28;
-  --pm-inline-code-fg: #b9ebd6;
+  --pm-inline-code-bg: #262623;
+  --pm-inline-code-fg: #d9d4c7;
   --pm-code-bg: #10100e;
   --pm-code-header-bg: #1b1b18;
   --pm-code-fg: #e8e6de;
   --pm-quote-bg: transparent;
-  --pm-mark-bg: rgba(229, 181, 103, 0.24);
+  --pm-mark-bg: rgba(226, 177, 100, 0.24);
   --pm-mark-fg: #f3ce8e;
   --pm-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --pm-shadow-md: 0 16px 40px rgba(0, 0, 0, 0.55);
@@ -473,108 +473,108 @@ html[data-reader-theme="nocturne-lab"] {
   --pm-font-heading: var(--pm-font-display);
 
   --pm-hl-comment: #7f7d73;
-  --pm-hl-keyword: #ea8679;
-  --pm-hl-string: #7cd6ae;
+  --pm-hl-keyword: #df836d;
+  --pm-hl-string: #b2c29b;
   --pm-hl-number: #e9b971;
-  --pm-hl-title: #82baf0;
-  --pm-hl-attr: #c8d2b6;
-  --pm-hl-meta: #c3a6e0;
+  --pm-hl-title: #7eb0e8;
+  --pm-hl-attr: #d9d4c7;
+  --pm-hl-meta: #c7b594;
 
-  --pm-c-note: #7bb8eb;
-  --pm-c-note-bg: rgba(123, 184, 235, 0.08);
-  --pm-c-note-border: rgba(123, 184, 235, 0.24);
-  --pm-c-tip: #5cd6a9;
-  --pm-c-tip-bg: rgba(92, 214, 169, 0.08);
-  --pm-c-tip-border: rgba(92, 214, 169, 0.24);
-  --pm-c-important: #c3a6e0;
-  --pm-c-important-bg: rgba(195, 166, 224, 0.08);
-  --pm-c-important-border: rgba(195, 166, 224, 0.24);
+  --pm-c-note: #9ab9dc;
+  --pm-c-note-bg: rgba(154, 185, 220, 0.08);
+  --pm-c-note-border: rgba(154, 185, 220, 0.22);
+  --pm-c-tip: #7eb0e8;
+  --pm-c-tip-bg: rgba(126, 176, 232, 0.08);
+  --pm-c-tip-border: rgba(126, 176, 232, 0.22);
+  --pm-c-important: #e2b164;
+  --pm-c-important-bg: rgba(226, 177, 100, 0.085);
+  --pm-c-important-border: rgba(226, 177, 100, 0.26);
   --pm-c-warning: #e5b567;
   --pm-c-warning-bg: rgba(229, 181, 103, 0.09);
   --pm-c-warning-border: rgba(229, 181, 103, 0.26);
-  --pm-c-caution: #ec7e70;
-  --pm-c-caution-bg: rgba(236, 126, 112, 0.09);
-  --pm-c-caution-border: rgba(236, 126, 112, 0.26);
-  --pm-c-example: #6cc4bc;
-  --pm-c-example-bg: rgba(108, 196, 188, 0.08);
-  --pm-c-example-border: rgba(108, 196, 188, 0.24);
-  --pm-c-question: #e5b567;
-  --pm-c-question-bg: rgba(229, 181, 103, 0.085);
-  --pm-c-question-border: rgba(229, 181, 103, 0.24);
+  --pm-c-caution: #e37e6c;
+  --pm-c-caution-bg: rgba(227, 126, 108, 0.09);
+  --pm-c-caution-border: rgba(227, 126, 108, 0.26);
+  --pm-c-example: #c8b68e;
+  --pm-c-example-bg: rgba(200, 182, 142, 0.08);
+  --pm-c-example-border: rgba(200, 182, 142, 0.24);
+  --pm-c-question: #e2b164;
+  --pm-c-question-bg: rgba(226, 177, 100, 0.085);
+  --pm-c-question-border: rgba(226, 177, 100, 0.24);
 }
 
 /* ==========================================================================
-   World 4: Riso Expressive (Dimmed Sage-Putty Poster / Bauhaus Print)
-   Low-glare sage canvas, cream poster masthead, wonky Fraunces, coral/teal/mustard
+   World 4: Riso Expressive (Warm Dove-Stone Poster / Bauhaus Print — Zero Green)
+   Low-glare stone-putty canvas, cream poster masthead, cobalt/coral/ochre
    ========================================================================== */
 html[data-reader-theme="riso-play"] {
-  --pm-desk-bg: #dce2d5;
-  --pm-bg: #dce2d5;
-  --pm-surface: #f4f2e8;
-  --pm-surface-alt: #cfd7c6;
-  --pm-toolbar-bg: rgba(220, 226, 213, 0.94);
-  --pm-fg: #132028;
-  --pm-fg-muted: #46575e;
-  --pm-accent: #0f7465;
-  --pm-accent-2: #e2432f;
-  --pm-accent-3: #d9920b;
-  --pm-accent-4: #2553c7;
-  --pm-accent-soft: rgba(15, 116, 101, 0.11);
-  --pm-accent-fg: #f8f7f0;
-  --pm-h1: #132028;
-  --pm-h1-rule: #132028;
-  --pm-h2: #132028;
-  --pm-h2-bar: #e2432f;
-  --pm-h3: #0f7465;
-  --pm-h4: #46575e;
-  --pm-border: #b8c2af;
-  --pm-border-strong: #132028;
+  --pm-desk-bg: #e3e0d9;
+  --pm-bg: #e3e0d9;
+  --pm-surface: #f5f3ec;
+  --pm-surface-alt: #d7d3ca;
+  --pm-toolbar-bg: rgba(227, 224, 217, 0.94);
+  --pm-fg: #181d26;
+  --pm-fg-muted: #525965;
+  --pm-accent: #1f4ec9;
+  --pm-accent-2: #de4530;
+  --pm-accent-3: #c8840a;
+  --pm-accent-4: #3f4f6b;
+  --pm-accent-soft: rgba(31, 78, 201, 0.1);
+  --pm-accent-fg: #f8f7f2;
+  --pm-h1: #181d26;
+  --pm-h1-rule: #181d26;
+  --pm-h2: #181d26;
+  --pm-h2-bar: #de4530;
+  --pm-h3: #1f4ec9;
+  --pm-h4: #525965;
+  --pm-border: #c1bdb3;
+  --pm-border-strong: #1d2430;
   --pm-surface-rim: rgba(255, 255, 255, 0.55);
-  --pm-grain-opacity: 0.04;
-  --pm-dock-bg: #f4f2e8;
-  --pm-dock-shadow: 4px 4px 0 rgba(19, 32, 40, 0.24);
-  --pm-inline-code-bg: #e7ede0;
-  --pm-inline-code-fg: #0d4a41;
-  --pm-code-bg: #f4f2e8;
-  --pm-code-header-bg: #e4e9dc;
-  --pm-code-fg: #132028;
-  --pm-quote-bg: #f4f2e8;
+  --pm-grain-opacity: 0.036;
+  --pm-dock-bg: #f5f3ec;
+  --pm-dock-shadow: 0 10px 28px rgba(24, 29, 38, 0.16), 2px 2px 0 rgba(29, 36, 48, 0.16);
+  --pm-inline-code-bg: #ebe8df;
+  --pm-inline-code-fg: #1b367a;
+  --pm-code-bg: #f5f3ec;
+  --pm-code-header-bg: #e7e3da;
+  --pm-code-fg: #181d26;
+  --pm-quote-bg: #f5f3ec;
   --pm-mark-bg: #f5da5b;
-  --pm-mark-fg: #132028;
-  --pm-shadow-sm: 3px 3px 0 rgba(19, 32, 40, 0.14);
-  --pm-shadow-md: 6px 6px 0 rgba(15, 116, 101, 0.24);
+  --pm-mark-fg: #181d26;
+  --pm-shadow-sm: 3px 3px 0 rgba(29, 36, 48, 0.12);
+  --pm-shadow-md: 5px 5px 0 rgba(31, 78, 201, 0.22);
   --pm-font-body: var(--pm-font-ui);
   --pm-font-heading: var(--pm-font-serif-display);
 
-  --pm-hl-comment: #5b6d66;
+  --pm-hl-comment: #666c78;
   --pm-hl-keyword: #c93320;
-  --pm-hl-string: #0f7465;
+  --pm-hl-string: #1f4ec9;
   --pm-hl-number: #9c6500;
-  --pm-hl-title: #2553c7;
+  --pm-hl-title: #181d26;
   --pm-hl-attr: #6c4d17;
-  --pm-hl-meta: #7d3685;
+  --pm-hl-meta: #3f4f6b;
 
-  --pm-c-note: #2553c7;
-  --pm-c-note-bg: #eaf0fb;
-  --pm-c-note-border: #132028;
-  --pm-c-tip: #0f7465;
-  --pm-c-tip-bg: #e4f2ee;
-  --pm-c-tip-border: #132028;
-  --pm-c-important: #7d3685;
-  --pm-c-important-bg: #f3e8f4;
-  --pm-c-important-border: #132028;
+  --pm-c-note: #1f4ec9;
+  --pm-c-note-bg: #e9effb;
+  --pm-c-note-border: #1d2430;
+  --pm-c-tip: #8a5e10;
+  --pm-c-tip-bg: #f6eed8;
+  --pm-c-tip-border: #1d2430;
+  --pm-c-important: #1f4ec9;
+  --pm-c-important-bg: #e9effb;
+  --pm-c-important-border: #1d2430;
   --pm-c-warning: #9c6500;
   --pm-c-warning-bg: #faf1d6;
-  --pm-c-warning-border: #132028;
+  --pm-c-warning-border: #1d2430;
   --pm-c-caution: #c93320;
   --pm-c-caution-bg: #fae6e3;
-  --pm-c-caution-border: #132028;
-  --pm-c-example: #0f7465;
-  --pm-c-example-bg: #e4f2ee;
-  --pm-c-example-border: #132028;
-  --pm-c-question: #9c6500;
-  --pm-c-question-bg: #faf1d6;
-  --pm-c-question-border: #132028;
+  --pm-c-caution-border: #1d2430;
+  --pm-c-example: #3f4f6b;
+  --pm-c-example-bg: #eaedf2;
+  --pm-c-example-border: #1d2430;
+  --pm-c-question: #8a5e10;
+  --pm-c-question-bg: #f6eed8;
+  --pm-c-question-border: #1d2430;
 }
 
 /* ---------- Typography Modes (auto lets each Design World pick its signature!) ---------- */
@@ -3514,10 +3514,10 @@ html[data-reader-theme="atelier-print"] .reader {
 }
 
 html[data-reader-theme="atelier-print"] .doc-meta {
-  border-top: 3px solid var(--pm-fg);
-  border-bottom: 1px solid var(--pm-fg);
-  padding: 8px 0;
-  margin-bottom: 26px;
+  border-top: 1px solid var(--pm-border-strong);
+  border-bottom: 1px solid var(--pm-border);
+  padding: 9px 0;
+  margin-bottom: 28px;
 }
 
 html[data-reader-theme="atelier-print"] .meta-dot {
@@ -3530,7 +3530,7 @@ html[data-reader-theme="atelier-print"] .meta-dot {
 html[data-reader-theme="atelier-print"] .frontmatter-card {
   padding: 0 0 24px;
   margin-bottom: 30px;
-  border-bottom: 3px double var(--pm-border-strong);
+  border-bottom: 1px solid var(--pm-border-strong);
 }
 
 html[data-reader-theme="atelier-print"] .frontmatter-card::after {
@@ -3581,9 +3581,9 @@ html[data-reader-theme="atelier-print"] .doc p.has-dropcap::first-letter {
 }
 
 html[data-reader-theme="atelier-print"] .doc h2 {
-  border-top: 3px double var(--pm-border-strong);
+  border-top: 1px solid var(--pm-border);
   margin: 2.8rem 0 0.95rem;
-  padding: 1rem 0 0.2rem;
+  padding: 1.15rem 0 0.2rem;
   align-items: baseline;
   gap: 0.65rem;
 }
@@ -3630,15 +3630,8 @@ html[data-reader-theme="atelier-print"] .doc blockquote::before {
 }
 
 html[data-reader-theme="atelier-print"] .callout {
-  border-radius: 3px;
-  border-left: 2.5px solid var(--pm-c-note);
+  border-radius: 6px;
 }
-html[data-reader-theme="atelier-print"] .callout-tip { border-left-color: var(--pm-c-tip); }
-html[data-reader-theme="atelier-print"] .callout-important,
-html[data-reader-theme="atelier-print"] .callout-summary { border-left-color: var(--pm-c-important); }
-html[data-reader-theme="atelier-print"] .callout-warning { border-left-color: var(--pm-c-warning); }
-html[data-reader-theme="atelier-print"] .callout-caution { border-left-color: var(--pm-c-caution); }
-html[data-reader-theme="atelier-print"] .callout-example { border-left-color: var(--pm-c-example); }
 
 html[data-reader-theme="atelier-print"] .doc :not(pre) > code {
   border-radius: 3px;
@@ -3657,12 +3650,12 @@ html[data-reader-theme="atelier-print"] .doc kbd {
 }
 
 /* ==========================================================================
-   WORLD 2 — SWISS FIELD MANUAL: Dot-Grid, Blueprint Spec Box, Oscilloscope Code
+   WORLD 2 — SWISS FIELD MANUAL: Subtle Dot-Grid, Calm Rams Spec Sheet, Oscilloscope Code
    ========================================================================== */
 html[data-reader-theme="swiss-manual"],
 html[data-reader-theme="swiss-manual"] body {
   background-color: var(--pm-bg) !important;
-  background-image: radial-gradient(circle, rgba(18, 20, 24, 0.14) 1px, transparent 1px) !important;
+  background-image: radial-gradient(circle, rgba(18, 20, 24, 0.08) 1px, transparent 1px) !important;
   background-size: 22px 22px !important;
 }
 
@@ -3670,13 +3663,13 @@ html[data-reader-theme="swiss-manual"] .app {
   background: transparent;
 }
 
-/* Blueprint Spec-Sheet Masthead */
+/* Refined Light-Graphite Spec-Sheet Masthead */
 html[data-reader-theme="swiss-manual"] .doc-meta {
-  background: #121418;
-  color: #d6dae0;
-  border: 1.5px solid #121418;
+  background: #e3e6ec;
+  color: #363d48;
+  border: 1px solid #c6ccd6;
   border-bottom: 0;
-  border-radius: 4px 4px 0 0;
+  border-radius: 6px 6px 0 0;
   padding: 7px 14px;
   margin-bottom: 0;
   font-family: var(--pm-font-mono);
@@ -3694,16 +3687,16 @@ html[data-reader-theme="swiss-manual"] .meta-source,
 html[data-reader-theme="swiss-manual"] .meta-badge,
 html[data-reader-theme="swiss-manual"] .meta-name,
 html[data-reader-theme="swiss-manual"] .meta-stats {
-  color: #e6e9ee;
+  color: #363d48;
 }
 
 html[data-reader-theme="swiss-manual"] .frontmatter-card {
   background: #ffffff;
-  border: 1.5px solid #121418;
-  border-radius: 0 0 4px 4px;
+  border: 1px solid #c6ccd6;
+  border-radius: 0 0 6px 6px;
   padding: 22px 24px 20px;
   margin-bottom: 30px;
-  box-shadow: 5px 5px 0 rgba(18, 20, 24, 0.14);
+  box-shadow: 0 2px 8px rgba(18, 20, 24, 0.045);
 }
 
 html[data-reader-theme="swiss-manual"] .frontmatter-card::after {
@@ -3714,62 +3707,61 @@ html[data-reader-theme="swiss-manual"] .fm-title {
   font-family: var(--pm-font-display);
   font-weight: 800;
   font-size: clamp(1.75rem, 3.5vw, 2.35rem);
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-  color: #0e1014;
+  letter-spacing: -0.032em;
+  line-height: 1.09;
+  color: #12151a;
 }
 
 html[data-reader-theme="swiss-manual"] .fm-summary {
   font-family: var(--pm-font-ui);
   font-size: 0.98rem;
-  color: #464d59;
+  color: #4f5663;
   border-left: 2px solid #ff4d00;
   padding-left: 12px;
 }
 
 html[data-reader-theme="swiss-manual"] .fm-tag {
-  border-radius: 3px;
-  border: 1px solid #121418;
-  background: #eceef0;
-  color: #121418;
+  border-radius: 4px;
+  border: 1px solid #cfd5de;
+  background: #f1f3f6;
+  color: #343b46;
   font-family: var(--pm-font-mono);
   font-size: 10.5px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.01em;
 }
 
 html[data-reader-theme="swiss-manual"] .fm-tag:hover {
   background: #ff4d00;
-  border-color: #121418;
+  border-color: #ff4d00;
   color: #ffffff;
 }
 
-/* Solid Hardware Section Tabs on H2 */
+/* Clean Section Tabs on H2 */
 html[data-reader-theme="swiss-manual"] .doc h2 {
-  border-top: 1px dashed #8a92a0;
+  border-top: 1px solid #d4d9e1;
   margin: 2.6rem 0 1rem;
   padding: 1.15rem 0 0.25rem;
   align-items: center;
   gap: 10px;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-weight: 760;
+  letter-spacing: -0.022em;
 }
 
 html[data-reader-theme="swiss-manual"] .h2-badge {
   display: inline-flex;
   align-items: center;
-  padding: 4px 8px;
-  border-radius: 3px;
-  background: #121418;
-  color: #ff6a2b;
+  padding: 3.5px 8px;
+  border-radius: 4px;
+  background: #1d2128;
+  color: #ff783d;
   font-size: 10.5px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 
 html[data-reader-theme="swiss-manual"] .h2-badge::before {
   content: "SEC\00a0";
-  color: #8f98a8;
+  color: #96a0b0;
   font-weight: 500;
 }
 
@@ -3778,31 +3770,32 @@ html[data-reader-theme="swiss-manual"] .doc h2.is-collapsible:hover {
   color: #0052ff;
 }
 
-/* Crisp Technical Blockquote Plaque */
+/* Clean White Technical Blockquote */
 html[data-reader-theme="swiss-manual"] .doc blockquote {
   background: #ffffff;
-  border: 1.5px solid #121418;
-  border-radius: 4px;
-  padding: 14px 18px;
-  box-shadow: 3px 3px 0 rgba(18, 20, 24, 0.14);
+  border: 1px solid #d0d5dd;
+  border-left: 2.5px solid #0052ff;
+  border-radius: 6px;
+  padding: 13px 17px;
+  box-shadow: 0 1px 3px rgba(18, 20, 24, 0.04);
 }
 
 html[data-reader-theme="swiss-manual"] .doc blockquote::before {
   display: none;
 }
 
-/* Industrial Callout Plaques + Hazard-Stripe Warnings */
+/* Cohesive Hairline Callout Plaques + Subtle Hazard Bar on Warnings */
 html[data-reader-theme="swiss-manual"] .callout {
-  border-width: 1.5px;
-  border-radius: 4px;
-  box-shadow: 3.5px 3.5px 0 rgba(18, 20, 24, 0.16);
+  border-width: 1px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(18, 20, 24, 0.04);
   position: relative;
   overflow: hidden;
 }
 
 html[data-reader-theme="swiss-manual"] .callout-warning,
 html[data-reader-theme="swiss-manual"] .callout-caution {
-  padding-top: 1.25rem;
+  padding-top: 1.15rem;
 }
 
 html[data-reader-theme="swiss-manual"] .callout-warning::before,
@@ -3812,32 +3805,33 @@ html[data-reader-theme="swiss-manual"] .callout-caution::before {
   top: 0;
   left: 0;
   right: 0;
-  height: 6px;
+  height: 3.5px;
+  opacity: 0.78;
   background: repeating-linear-gradient(
     -45deg,
-    #121418 0px,
-    #121418 7px,
-    #ff4d00 7px,
-    #ff4d00 14px
+    #1d2128 0px,
+    #1d2128 6px,
+    #ff4d00 6px,
+    #ff4d00 12px
   );
 }
 
 html[data-reader-theme="swiss-manual"] .callout-title {
-  font-family: var(--pm-font-mono);
-  font-size: 11.8px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-family: var(--pm-font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
 }
 
 /* Oscilloscope Dark Terminal Code Bezel inside light Swiss Manual */
 html[data-reader-theme="swiss-manual"] .code-frame {
-  border: 1.5px solid #121418;
-  border-radius: 5px;
-  box-shadow: 4px 4px 0 rgba(18, 20, 24, 0.18);
+  border: 1px solid #262c36;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(18, 20, 24, 0.13);
 }
 
 html[data-reader-theme="swiss-manual"] .code-header {
-  border-bottom: 1px solid #2b313d;
+  border-bottom: 1px solid #262c36;
   color: #aeb6c4;
 }
 
@@ -3856,9 +3850,9 @@ html[data-reader-theme="swiss-manual"] .code-lang-dot {
 }
 
 html[data-reader-theme="swiss-manual"] .code-copy {
-  border-color: #3a4252;
+  border-color: #384050;
   color: #d6dce6;
-  border-radius: 3px;
+  border-radius: 4px;
   font-family: var(--pm-font-mono);
   font-size: 10.5px;
 }
@@ -3869,27 +3863,27 @@ html[data-reader-theme="swiss-manual"] .code-copy:hover {
   color: #ffffff;
 }
 
-/* Exposed Datasheet Grid Tables */
+/* Clean Light-Slate Datasheet Grid Tables */
 html[data-reader-theme="swiss-manual"] .table-wrap {
-  border: 1.5px solid #121418;
-  border-radius: 4px;
+  border: 1px solid #cfd5de;
+  border-radius: 6px;
   background: #ffffff;
-  box-shadow: 3px 3px 0 rgba(18, 20, 24, 0.12);
+  box-shadow: 0 1px 3px rgba(18, 20, 24, 0.04);
 }
 
 html[data-reader-theme="swiss-manual"] .doc thead th {
-  background: #121418;
-  color: #ffffff;
+  background: #e6e9ef;
+  color: #181c24;
   font-family: var(--pm-font-mono);
   font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 1.5px solid #121418;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #c5ccd6;
 }
 
 html[data-reader-theme="swiss-manual"] .doc th,
 html[data-reader-theme="swiss-manual"] .doc td {
-  border-right: 1px solid #d4d9e1;
+  border-right: 1px solid #e1e5ec;
 }
 
 html[data-reader-theme="swiss-manual"] .doc th:last-child,
@@ -3898,40 +3892,41 @@ html[data-reader-theme="swiss-manual"] .doc td:last-child {
 }
 
 html[data-reader-theme="swiss-manual"] .doc tbody tr:nth-child(even) td {
-  background: #f5f7f9;
+  background: #f8f9fb;
 }
 
 html[data-reader-theme="swiss-manual"] .doc :not(pre) > code {
-  border-radius: 3px;
-  border: 1px solid #c4cbd6;
+  border-radius: 4px;
+  border: 1px solid #d4d9e2;
 }
 
-/* 3D Mechanical Keycaps */
+/* Refined 3D Mechanical Keycaps */
 html[data-reader-theme="swiss-manual"] .doc kbd {
   background: #ffffff;
-  color: #121418;
-  border: 1.5px solid #121418;
+  color: #181c24;
+  border: 1px solid #9ba4b4;
   border-radius: 4px;
-  box-shadow: 0 2.5px 0 #121418;
-  padding: 0.12em 0.48em;
+  box-shadow: 0 2px 0 #9ba4b4;
+  padding: 0.11em 0.46em;
   font-size: 0.78em;
   cursor: default;
 }
 
 html[data-reader-theme="swiss-manual"] .doc kbd:hover {
-  transform: translateY(1.5px);
-  box-shadow: 0 1px 0 #121418;
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #9ba4b4;
 }
 
 html[data-reader-theme="swiss-manual"] .checklist-wrap {
-  border: 1.5px solid #121418;
-  border-radius: 4px;
-  box-shadow: 3px 3px 0 rgba(18, 20, 24, 0.12);
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(18, 20, 24, 0.04);
 }
 
 html[data-reader-theme="swiss-manual"] .reading-dock {
-  border-color: #121418;
-  border-radius: 6px;
+  border-color: #2c3340;
+  border-radius: 999px;
   color: #f4f6f9;
 }
 
@@ -3939,7 +3934,7 @@ html[data-reader-theme="swiss-manual"] .dock-chapter-btn,
 html[data-reader-theme="swiss-manual"] .dock-theme-btn,
 html[data-reader-theme="swiss-manual"] .dock-icon-btn {
   color: #e6e9ef;
-  border-radius: 4px;
+  border-radius: 999px;
 }
 
 html[data-reader-theme="swiss-manual"] .dock-chapter-btn:hover,
@@ -3978,7 +3973,7 @@ html[data-reader-theme="nocturne-lab"] .app {
 html[data-reader-theme="nocturne-lab"] .frontmatter-card::after {
   width: 96px;
   height: 2px;
-  background: linear-gradient(90deg, #e5b567, #5cd6a9);
+  background: linear-gradient(90deg, #e2b164, #7eb0e8);
 }
 
 html[data-reader-theme="nocturne-lab"] .fm-tag {
@@ -3989,8 +3984,8 @@ html[data-reader-theme="nocturne-lab"] .fm-tag {
 }
 
 html[data-reader-theme="nocturne-lab"] .fm-tag:hover {
-  border-color: #5cd6a9;
-  color: #5cd6a9;
+  border-color: #e2b164;
+  color: #e2b164;
 }
 
 html[data-reader-theme="nocturne-lab"] .doc h2 {
@@ -4038,26 +4033,26 @@ html[data-reader-theme="nocturne-lab"] .doc kbd {
 }
 
 /* ==========================================================================
-   WORLD 4 — RISO EXPRESSIVE: Sage Poster Masthead, Wonky Fraunces, Sticker Pills
+   WORLD 4 — RISO EXPRESSIVE: Warm Dove-Stone Poster, Cobalt/Coral/Ochre
    ========================================================================== */
 html[data-reader-theme="riso-play"] .doc-meta {
-  border-bottom: 1.5px dashed rgba(19, 32, 40, 0.25);
+  border-bottom: 1.5px dashed rgba(29, 36, 48, 0.24);
 }
 
 html[data-reader-theme="riso-play"] .meta-dot {
   width: 9px;
   height: 9px;
-  background: #e2432f;
-  border: 1.5px solid #132028;
+  background: #de4530;
+  border: 1.5px solid #1d2430;
 }
 
 html[data-reader-theme="riso-play"] .frontmatter-card {
-  background: #f4f2e8;
-  border: 2px solid #132028;
-  border-radius: 20px;
+  background: #f5f3ec;
+  border: 1.5px solid #1d2430;
+  border-radius: 18px;
   padding: 26px 28px 22px;
   margin-bottom: 34px;
-  box-shadow: 7px 7px 0 rgba(15, 116, 101, 0.3);
+  box-shadow: 5px 5px 0 rgba(31, 78, 201, 0.24);
 }
 
 html[data-reader-theme="riso-play"] .frontmatter-card::after {
@@ -4077,28 +4072,28 @@ html[data-reader-theme="riso-play"] .fm-title {
   letter-spacing: -0.025em;
 }
 
-/* Playful Color-Cycling Sticker Tags */
+/* Playful Color-Cycling Sticker Tags (Zero Green: Cobalt / Coral / Ochre / Slate) */
 html[data-reader-theme="riso-play"] .fm-tag {
-  border: 1.5px solid #132028;
+  border: 1.5px solid #1d2430;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
   padding: 2.5px 10px;
-  color: #132028;
+  color: #181d26;
 }
-html[data-reader-theme="riso-play"] .fm-tag:nth-child(4n+1) { background: #fbe1db; }
-html[data-reader-theme="riso-play"] .fm-tag:nth-child(4n+2) { background: #d6ede8; }
-html[data-reader-theme="riso-play"] .fm-tag:nth-child(4n+3) { background: #f8ebc2; }
-html[data-reader-theme="riso-play"] .fm-tag:nth-child(4n+4) { background: #dae3fa; }
+html[data-reader-theme="riso-play"] .fm-tag:nth-child(4n+1) { background: #e6ecfb; }
+html[data-reader-theme="riso-play"] .fm-tag:nth-child(4n+2) { background: #fbe1db; }
+html[data-reader-theme="riso-play"] .fm-tag:nth-child(4n+3) { background: #f8ecd0; }
+html[data-reader-theme="riso-play"] .fm-tag:nth-child(4n+4) { background: #e4e7ee; }
 
 html[data-reader-theme="riso-play"] .doc h2 {
-  border-top: 1.5px dashed rgba(19, 32, 40, 0.22);
+  border-top: 1.5px dashed rgba(29, 36, 48, 0.22);
   align-items: center;
   gap: 10px;
   padding: 1.15rem 6px 0.3rem;
 }
 
-/* Color-Cycling Riso Chapter Pill Badges */
+/* Color-Cycling Riso Chapter Pill Badges (Cobalt / Coral / Ochre / Slate) */
 html[data-reader-theme="riso-play"] .h2-badge {
   display: inline-flex;
   align-items: center;
@@ -4106,72 +4101,72 @@ html[data-reader-theme="riso-play"] .h2-badge {
   min-width: 28px;
   padding: 4px 8px;
   border-radius: 999px;
-  border: 1.5px solid #132028;
+  border: 1.5px solid #1d2430;
   font-size: 11px;
   font-weight: 700;
   color: #ffffff;
-  background: #e2432f;
-  box-shadow: 2px 2px 0 rgba(19, 32, 40, 0.2);
+  background: #1f4ec9;
+  box-shadow: 2px 2px 0 rgba(29, 36, 48, 0.16);
 }
 
-html[data-reader-theme="riso-play"] .doc h2:nth-of-type(4n+2) .h2-badge { background: #0f7465; }
-html[data-reader-theme="riso-play"] .doc h2:nth-of-type(4n+3) .h2-badge { background: #d9920b; color: #132028; }
-html[data-reader-theme="riso-play"] .doc h2:nth-of-type(4n+4) .h2-badge { background: #2553c7; }
+html[data-reader-theme="riso-play"] .doc h2:nth-of-type(4n+2) .h2-badge { background: #de4530; }
+html[data-reader-theme="riso-play"] .doc h2:nth-of-type(4n+3) .h2-badge { background: #c8840a; color: #181d26; }
+html[data-reader-theme="riso-play"] .doc h2:nth-of-type(4n+4) .h2-badge { background: #3f4f6b; }
 
 html[data-reader-theme="riso-play"] .doc blockquote {
-  background: #f4f2e8;
-  border: 2px solid #132028;
-  border-radius: 16px;
+  background: #f5f3ec;
+  border: 1.5px solid #1d2430;
+  border-radius: 14px;
   padding: 16px 20px 16px 24px;
-  box-shadow: 5px 5px 0 rgba(226, 67, 47, 0.26);
+  box-shadow: 3px 3px 0 rgba(222, 69, 48, 0.22);
 }
 
 html[data-reader-theme="riso-play"] .doc blockquote::before {
-  color: #e2432f;
-  left: 10px;
-  top: -16px;
-  background: #f4f2e8;
+  color: #de4530;
+  left: 12px;
+  top: -15px;
+  background: #f5f3ec;
   padding: 0 4px;
   opacity: 1;
 }
 
 html[data-reader-theme="riso-play"] .callout {
-  border: 1.5px solid #132028;
-  border-radius: 16px;
-  box-shadow: 4px 4px 0 rgba(19, 32, 40, 0.14);
+  border: 1.5px solid #1d2430;
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 rgba(29, 36, 48, 0.11);
 }
 
 html[data-reader-theme="riso-play"] .code-frame {
-  border: 1.5px solid #132028;
+  border: 1.5px solid #1d2430;
   border-radius: 14px;
-  box-shadow: 4px 4px 0 rgba(15, 116, 101, 0.2);
+  box-shadow: 3px 3px 0 rgba(31, 78, 201, 0.16);
 }
 
 html[data-reader-theme="riso-play"] .checklist-wrap {
-  background: #f4f2e8;
-  border: 1.5px solid #132028;
-  border-radius: 16px;
-  box-shadow: 4px 4px 0 rgba(217, 146, 11, 0.24);
+  background: #f5f3ec;
+  border: 1.5px solid #1d2430;
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 rgba(200, 132, 10, 0.2);
 }
 
 html[data-reader-theme="riso-play"] .table-wrap {
-  background: #f4f2e8;
-  border: 1.5px solid #132028;
+  background: #f5f3ec;
+  border: 1.5px solid #1d2430;
   border-radius: 14px;
-  box-shadow: 4px 4px 0 rgba(37, 83, 199, 0.18);
+  box-shadow: 3px 3px 0 rgba(31, 78, 201, 0.15);
   overflow: hidden;
 }
 
 html[data-reader-theme="riso-play"] .doc kbd {
-  background: #f4f2e8;
-  color: #132028;
-  border: 1.5px solid #132028;
+  background: #f5f3ec;
+  color: #181d26;
+  border: 1.5px solid #1d2430;
   border-radius: 6px;
-  box-shadow: 0 2px 0 #132028;
+  box-shadow: 0 2px 0 #1d2430;
 }
 
 html[data-reader-theme="riso-play"] .reading-dock {
-  border: 1.5px solid #132028;
+  border: 1.5px solid #1d2430;
 }
 
 /* ---------- Print / PDF Export ---------- */

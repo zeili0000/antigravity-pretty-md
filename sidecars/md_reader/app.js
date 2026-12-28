@@ -369,23 +369,23 @@
       value: 'nocturne-lab',
       short: 'Nocturne',
       label: 'Nocturne Lab',
-      note: 'Lamp-lit matte dark, gold/mint',
+      note: 'Lamp-lit matte dark, gold & steel',
       bg: '#171715',
       surface: '#20201d',
       fg: '#eeece4',
-      accent: '#5cd6a9',
-      accent2: '#e5b567',
+      accent: '#e2b164',
+      accent2: '#7eb0e8',
     },
     {
       value: 'riso-play',
       short: 'Riso',
       label: 'Riso Expressive',
-      note: 'Sage poster, wonky Fraunces',
-      bg: '#dce2d5',
-      surface: '#f4f2e8',
-      fg: '#132028',
-      accent: '#0f7465',
-      accent2: '#e2432f',
+      note: 'Warm stone poster, cobalt & coral',
+      bg: '#e3e0d9',
+      surface: '#f5f3ec',
+      fg: '#181d26',
+      accent: '#1f4ec9',
+      accent2: '#de4530',
     },
   ];
 
@@ -393,7 +393,7 @@
     'atelier-print': '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 2.5h10v11H3z" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
     'swiss-manual': '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2.5" y="2.5" width="4.5" height="4.5" fill="currentColor"/><rect x="9" y="2.5" width="4.5" height="4.5" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="9" width="4.5" height="4.5" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="9" width="4.5" height="4.5" fill="#ff4d00"/></svg>',
     'nocturne-lab': '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M12.8 9.6A5.2 5.2 0 0 1 6.4 3.2a5.4 5.4 0 1 0 6.4 6.4Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/></svg>',
-    'riso-play': '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="6.2" cy="8" r="3.6" fill="#e2432f" fill-opacity="0.85"/><circle cx="9.8" cy="8" r="3.6" fill="#0f7465" fill-opacity="0.85"/></svg>',
+    'riso-play': '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="6.2" cy="8" r="3.6" fill="#1f4ec9" fill-opacity="0.88"/><circle cx="9.8" cy="8" r="3.6" fill="#de4530" fill-opacity="0.88"/></svg>',
   };
 
   function syncDockThemeIcon() {
@@ -1352,7 +1352,7 @@
   const CALLOUT_ICONS = {
     note: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v3.6M8 5.1h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
     tip: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2.2a4.3 4.3 0 0 0-2.5 7.8c.5.4.8.9.9 1.5h3.2c.1-.6.4-1.1.9-1.5A4.3 4.3 0 0 0 8 2.2zM6.5 13.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    important: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2.3l5.7 9.9a1 1 0 0 1-.87 1.5H3.17a1 1 0 0 1-.87-1.5L8 2.3zM8 6.4v3.2M8 11.4h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    important: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4.2 2.5h7.6v11L8 10.7 4.2 13.5v-11z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
     warning: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2.3l5.7 9.9a1 1 0 0 1-.87 1.5H3.17a1 1 0 0 1-.87-1.5L8 2.3zM8 6.4v3.2M8 11.4h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     caution: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M5.4 2.2h5.2l3.2 3.2v5.2l-3.2 3.2H5.4l-3.2-3.2V5.4l3.2-3.2zM6 6l4 4M10 6l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     example: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 4.5h10M3 8h10M3 11.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
