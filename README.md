@@ -16,8 +16,9 @@ Antigravity's default Markdown artifact view works for quick checks, but reading
 
 ## What it does
 
-- **Minimal Hover Top Bar (`[ File ▾ ] [ ≡ ] [ ⚙ ]`)**: Auto-hides while reading (optional pin toggle). Themes, typography (`Serif` / `Sans`, `A−` / `100%` / `A+`), width, and tools live neatly inside Settings sub-menus.
-- **Light & Dark Themes + Custom CSS**: Defaults to **Ochre Paper** (high contrast against dark IDEs) and ships with **Gruvbox Dark** and **Catppuccin Mocha**. Drop any `.css` file into `themes/` (or use `+ Add .css`) to add your own.
+- **Floating Reading Dock + Minimal Hover Top Bar**: A tactile bottom Reading Dock tracks chapter & progress via a live SVG ring, flips themes in 1 click, and opens Library/Settings. The auto-hiding top bar stays available for switching files or pinning.
+- **Studio Themes + Custom CSS**: Ships with **Paper Studio** (warm-neutral default light with cobalt & vermilion sparks), **Warm Graphite** (matte charcoal dark with mint & honey), and **Matcha Riso** (dimmed sage-stone light with pine teal & coral). Drop any `.css` file into `themes/` (or use `+ Add .css`) to add your own.
+- **Bundled Offline Typography (3 Modes)**: Ships local `@fontsource` webfonts (`Bricolage Grotesque`, `IBM Plex Sans`, `Fraunces`, `Newsreader`, `JetBrains Mono`) with zero CDN calls — switch between **Crisp**, **Editorial**, and **Lab** modes plus `A−` / `100%` / `A+` scaling.
 - **All-Docs Library (`Ctrl+K`) & In-Doc Find (`Ctrl+F`)**: Search across all Antigravity conversation artifacts and open workspace `.md` files by title, summary, or YAML frontmatter tags.
 - **Cross-Markdown Linking & History**: Click relative links (`./other.md`), Obsidian wikilinks (`[[note#Heading|Label]]`), `file:///` links, or `#heading` anchors inside the reader. Use `Alt+←` / `Alt+→` (or mouse Back/Forward) to jump back with exact scroll restoration.
 - **Technical & Math Standards**: YAML frontmatter cards, collapsible `##` chapters with reading progress & Outline scrollspy, click-to-copy KaTeX math, `> [!THEOREM]` / `> [!LEMMA]` / `> [!PROOF]-` callouts, local interactive checklists, ````diff` line gutters, zoomable Mermaid diagrams, and interactive ````vega-lite` plots.

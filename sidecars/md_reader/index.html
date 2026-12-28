@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-reader-theme="ochre" data-font="serif" data-width="normal">
+<html lang="en" data-reader-theme="studio-light" data-font="crisp" data-width="normal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,6 @@
   <title>Pretty Markdown</title>
   <script src="/preload.js"></script>
   <link rel="stylesheet" href="/vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="/vendor/catppuccin.css">
   <link rel="stylesheet" href="/styles.css">
   <style id="custom-theme-style"></style>
 </head>
@@ -62,9 +61,10 @@
       <div class="settings-section">
         <div class="settings-label">Typography &amp; Size</div>
         <div class="typo-row">
-          <div class="seg-group" role="group" aria-label="Typography">
-            <button id="font-serif-btn" type="button" class="seg-btn">Serif</button>
-            <button id="font-sans-btn" type="button" class="seg-btn">Sans</button>
+          <div class="seg-group seg-group-3" role="group" aria-label="Typography">
+            <button id="font-crisp-btn" type="button" class="seg-btn">Crisp</button>
+            <button id="font-editorial-btn" type="button" class="seg-btn">Editorial</button>
+            <button id="font-lab-btn" type="button" class="seg-btn">Lab</button>
           </div>
           <div class="size-stepper" role="group" aria-label="Font size">
             <button id="font-dec-btn" type="button" class="step-btn" title="Decrease font size">A−</button>
@@ -146,12 +146,15 @@
 
     <main id="reader" class="reader">
       <div id="doc-meta" class="doc-meta hidden">
-        <span id="meta-badge" class="meta-badge"></span>
+        <span class="meta-source">
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span id="meta-badge" class="meta-badge"></span>
+        </span>
         <span id="meta-name" class="meta-name"></span>
         <span id="meta-stats" class="meta-stats"></span>
       </div>
 
-      <section id="frontmatter-card" class="frontmatter-card hidden"></section>
+      <header id="frontmatter-card" class="frontmatter-card hidden"></header>
 
       <section id="empty-state" class="empty-state hidden">
         <h2>No Markdown files yet in this view</h2>
@@ -173,6 +176,34 @@
 
       <article id="doc" class="doc"></article>
     </main>
+
+    <nav id="reading-dock" class="reading-dock hidden" aria-label="Reading controls">
+      <button id="dock-toc-btn" type="button" class="dock-chapter-btn" aria-expanded="false" aria-controls="toc-drawer" title="Toggle Outline">
+        <svg class="dock-ring" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+          <circle class="dock-ring-track" cx="10" cy="10" r="7.5" fill="none" stroke-width="2.2"/>
+          <circle id="dock-ring-fill" class="dock-ring-fill" cx="10" cy="10" r="7.5" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="47.12" stroke-dashoffset="47.12"/>
+        </svg>
+        <span id="dock-chapter-label" class="dock-chapter-label">Outline</span>
+      </button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button id="dock-theme-btn" type="button" class="dock-icon-btn" title="Switch theme" aria-label="Switch theme">
+        <span id="dock-theme-icon" class="dock-theme-icon" aria-hidden="true"></span>
+      </button>
+      <button id="dock-lib-btn" type="button" class="dock-icon-btn" title="All Docs Library (Ctrl+K)" aria-label="All Docs Library">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button id="dock-settings-btn" type="button" class="dock-icon-btn" aria-expanded="false" aria-controls="settings-popover" title="Appearance & Settings" aria-label="Settings">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="5.5" cy="4" r="1.5" fill="var(--pm-surface)" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="10.5" cy="8" r="1.5" fill="var(--pm-surface)" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="6.5" cy="12" r="1.5" fill="var(--pm-surface)" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+      </button>
+    </nav>
 
     <div id="library-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="All Documents Library">
       <div class="modal-card library-card">

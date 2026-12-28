@@ -328,6 +328,81 @@ for (const fname of readdirSync(katexFontsDir)) {
   );
 }
 
+// Register bundled offline studio fonts (latin + latin-ext + extra subsets)
+const BUNDLED_FONT_SETS = [
+  {
+    pkg: '@fontsource-variable/bricolage-grotesque',
+    slug: 'bricolage-grotesque',
+    files: [
+      'bricolage-grotesque-latin-wght-normal.woff2',
+      'bricolage-grotesque-latin-ext-wght-normal.woff2',
+      'bricolage-grotesque-extra-wght-normal.woff2',
+    ],
+  },
+  {
+    pkg: '@fontsource-variable/fraunces',
+    slug: 'fraunces',
+    files: [
+      'fraunces-latin-full-normal.woff2',
+      'fraunces-latin-ext-full-normal.woff2',
+      'fraunces-extra-full-normal.woff2',
+      'fraunces-latin-full-italic.woff2',
+      'fraunces-latin-ext-full-italic.woff2',
+      'fraunces-extra-full-italic.woff2',
+    ],
+  },
+  {
+    pkg: '@fontsource-variable/newsreader',
+    slug: 'newsreader',
+    files: [
+      'newsreader-latin-opsz-normal.woff2',
+      'newsreader-latin-ext-opsz-normal.woff2',
+      'newsreader-extra-opsz-normal.woff2',
+      'newsreader-latin-opsz-italic.woff2',
+      'newsreader-latin-ext-opsz-italic.woff2',
+      'newsreader-extra-opsz-italic.woff2',
+    ],
+  },
+  {
+    pkg: '@fontsource-variable/jetbrains-mono',
+    slug: 'jetbrains-mono',
+    files: [
+      'jetbrains-mono-latin-wght-normal.woff2',
+      'jetbrains-mono-latin-ext-wght-normal.woff2',
+      'jetbrains-mono-extra-wght-normal.woff2',
+      'jetbrains-mono-latin-wght-italic.woff2',
+      'jetbrains-mono-latin-ext-wght-italic.woff2',
+      'jetbrains-mono-extra-wght-italic.woff2',
+    ],
+  },
+  {
+    pkg: '@fontsource/ibm-plex-sans',
+    slug: 'ibm-plex-sans',
+    files: ['latin', 'latin-ext', 'extra'].flatMap((subset) =>
+      [400, 500, 600, 700].flatMap((w) => [
+        `ibm-plex-sans-${subset}-${w}-normal.woff2`,
+        ...(w === 400 || w === 600 || w === 700 ? [`ibm-plex-sans-${subset}-${w}-italic.woff2`] : []),
+      ])
+    ),
+  },
+];
+
+for (const fontSet of BUNDLED_FONT_SETS) {
+  const filesDir = join(__dirname, 'node_modules', ...fontSet.pkg.split('/'), 'files');
+  if (!existsSync(filesDir)) continue;
+  for (const fname of fontSet.files) {
+    const absPath = join(filesDir, fname);
+    if (!existsSync(absPath)) continue;
+    registerStaticAsset(
+      app,
+      `/vendor/fonts/${fontSet.slug}/${fname}`,
+      absPath,
+      'font/woff2',
+      'public, max-age=86400'
+    );
+  }
+}
+
 app.api('/api/files', (data) => {
   const convId =
     (typeof data.conversationId === 'string' && ID_RE.test(data.conversationId) && data.conversationId) ||

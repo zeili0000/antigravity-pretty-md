@@ -9,14 +9,28 @@
   const FOLD_KEY_PREFIX = 'pretty-md:folded:';
   const SCROLL_KEY_PREFIX = 'pretty-md:scroll:';
 
-  const VALID_THEMES = new Set(['ochre', 'gruvbox-dark', 'catppuccin-mocha']);
+  const VALID_THEMES = new Set(['studio-light', 'graphite-dark', 'matcha-riso']);
+  const LEGACY_THEME_MAP = {
+    ochre: 'studio-light',
+    'gruvbox-dark': 'graphite-dark',
+    'catppuccin-mocha': 'graphite-dark',
+  };
 
   function resolveInitialTheme() {
     const saved = localStorage.getItem(THEME_KEY);
-    if (!saved) return 'ochre';
+    if (!saved) return 'studio-light';
     if (VALID_THEMES.has(saved)) return saved;
+    if (LEGACY_THEME_MAP[saved]) return LEGACY_THEME_MAP[saved];
     if (saved.startsWith('custom:') && saved.length > 7) return saved;
-    return 'ochre';
+    return 'studio-light';
+  }
+
+  function resolveInitialFont() {
+    const saved = localStorage.getItem(FONT_KEY);
+    if (saved === 'crisp' || saved === 'editorial' || saved === 'lab') return saved;
+    if (saved === 'serif') return 'editorial';
+    if (saved === 'sans') return 'crisp';
+    return 'crisp';
   }
 
   function resolveInitialScale() {
@@ -40,8 +54,9 @@
   const settingsPopover = $('settings-popover');
   const themeSwatches = $('theme-swatches');
   const addThemeBtn = $('add-theme-btn');
-  const fontSerifBtn = $('font-serif-btn');
-  const fontSansBtn = $('font-sans-btn');
+  const fontCrispBtn = $('font-crisp-btn');
+  const fontEditorialBtn = $('font-editorial-btn');
+  const fontLabBtn = $('font-lab-btn');
   const fontDecBtn = $('font-dec-btn');
   const fontResetBtn = $('font-reset-btn');
   const fontIncBtn = $('font-inc-btn');
@@ -109,11 +124,20 @@
   const mermaidZoomFit = $('mermaid-zoom-fit');
   const mermaidModalClose = $('mermaid-modal-close');
 
+  const readingDock = $('reading-dock');
+  const dockTocBtn = $('dock-toc-btn');
+  const dockRingFill = $('dock-ring-fill');
+  const dockChapterLabel = $('dock-chapter-label');
+  const dockThemeBtn = $('dock-theme-btn');
+  const dockThemeIcon = $('dock-theme-icon');
+  const dockLibBtn = $('dock-lib-btn');
+  const dockSettingsBtn = $('dock-settings-btn');
+
   const params = new URLSearchParams(location.search);
   const state = {
     theme: resolveInitialTheme(),
     customThemes: [],
-    font: localStorage.getItem(FONT_KEY) === 'sans' ? 'sans' : 'serif',
+    font: resolveInitialFont(),
     fontScale: resolveInitialScale(),
     width: localStorage.getItem(WIDTH_KEY) === 'wide' ? 'wide' : 'normal',
     pinned: localStorage.getItem(PIN_KEY) === '1',
@@ -220,10 +244,10 @@
   }
 
   function isDarkBackground() {
-    if (state.theme === 'catppuccin-mocha' || state.theme === 'gruvbox-dark') return true;
+    if (state.theme === 'graphite-dark') return true;
     if (VALID_THEMES.has(state.theme)) return false;
     const probe = document.createElement('span');
-    probe.style.cssText = 'position:absolute;visibility:hidden;color:var(--pm-bg, #f1e6ce)';
+    probe.style.cssText = 'position:absolute;visibility:hidden;color:var(--pm-bg, #f2f1ec)';
     document.documentElement.appendChild(probe);
     const c = getComputedStyle(probe).color;
     probe.remove();
@@ -239,12 +263,15 @@
     const styles = getComputedStyle(document.documentElement);
     return {
       isDark,
-      bg: styles.getPropertyValue('--pm-surface').trim() || (isDark ? '#32302f' : '#f8f1e1'),
-      surfaceAlt: styles.getPropertyValue('--pm-surface-alt').trim() || (isDark ? '#3c3836' : '#eadbbf'),
-      fg: styles.getPropertyValue('--pm-fg').trim() || (isDark ? '#ebdbb2' : '#2a2118'),
-      fgMuted: styles.getPropertyValue('--pm-fg-muted').trim() || (isDark ? '#bdae93' : '#6d5b47'),
-      accent: styles.getPropertyValue('--pm-accent').trim() || '#a45914',
-      border: styles.getPropertyValue('--pm-border-strong').trim() || '#c6ae81',
+      bg: styles.getPropertyValue('--pm-surface').trim() || (isDark ? '#272724' : '#faf9f5'),
+      surfaceAlt: styles.getPropertyValue('--pm-surface-alt').trim() || (isDark ? '#30302c' : '#e7e5dc'),
+      fg: styles.getPropertyValue('--pm-fg').trim() || (isDark ? '#ebe9e2' : '#17191f'),
+      fgMuted: styles.getPropertyValue('--pm-fg-muted').trim() || (isDark ? '#9c9a91' : '#5a606c'),
+      accent: styles.getPropertyValue('--pm-accent').trim() || (isDark ? '#5cc9a0' : '#1c4ed8'),
+      accent2: styles.getPropertyValue('--pm-accent-2').trim() || (isDark ? '#e8a45c' : '#d94e2a'),
+      accent3: styles.getPropertyValue('--pm-accent-3').trim() || (isDark ? '#78b4e8' : '#147a58'),
+      border: styles.getPropertyValue('--pm-border-strong').trim() || (isDark ? '#474741' : '#c8c5b8'),
+      fontUi: styles.getPropertyValue('--pm-font-ui').trim() || '"IBM Plex Sans", system-ui, sans-serif',
     };
   }
 
@@ -254,7 +281,7 @@
       startOnLoad: false,
       securityLevel: 'strict',
       theme: p.isDark ? 'dark' : 'base',
-      fontSize: 15,
+      fontSize: 14.5,
       flowchart: {
         htmlLabels: true,
         padding: 16,
@@ -272,8 +299,8 @@
         textColor: p.fg,
         nodeBorder: p.border,
         mainBkg: p.surfaceAlt,
-        fontSize: '15px',
-        fontFamily: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+        fontSize: '14.5px',
+        fontFamily: p.fontUi,
       },
     };
   }
@@ -282,7 +309,7 @@
     const p = themePaletteSnapshot();
     return {
       background: 'transparent',
-      title: { color: p.fg, subtitleColor: p.fgMuted, font: 'Plus Jakarta Sans, sans-serif' },
+      title: { color: p.fg, subtitleColor: p.fgMuted, font: 'IBM Plex Sans, sans-serif' },
       axis: {
         domainColor: p.border,
         gridColor: p.border,
@@ -290,56 +317,134 @@
         tickColor: p.border,
         labelColor: p.fgMuted,
         titleColor: p.fg,
-        labelFont: 'Plus Jakarta Sans, sans-serif',
-        titleFont: 'Plus Jakarta Sans, sans-serif',
+        labelFont: 'IBM Plex Sans, sans-serif',
+        titleFont: 'IBM Plex Sans, sans-serif',
       },
       legend: {
         labelColor: p.fg,
         titleColor: p.fg,
-        labelFont: 'Plus Jakarta Sans, sans-serif',
-        titleFont: 'Plus Jakarta Sans, sans-serif',
+        labelFont: 'IBM Plex Sans, sans-serif',
+        titleFont: 'IBM Plex Sans, sans-serif',
       },
       view: { stroke: p.border },
       mark: { color: p.accent },
       range: {
-        category: [p.accent, '#3b7a6b', '#4d76a8', '#b85348', '#8d64a8', '#c2921e'],
+        category: [p.accent, p.accent2, p.accent3, '#8b5fb0', '#c48622', '#b84c52'],
       },
     };
   }
 
   const BUILTIN_THEMES = [
-    { value: 'ochre', label: 'Ochre Paper', bg: '#f1e6ce', accent: '#a45914' },
-    { value: 'gruvbox-dark', label: 'Gruvbox Dark', bg: '#282828', accent: '#fe8019' },
-    { value: 'catppuccin-mocha', label: 'Catppuccin Mocha', bg: '#1e1e2e', accent: '#fab387' },
+    {
+      value: 'studio-light',
+      label: 'Paper Studio',
+      note: 'Warm paper, cobalt & coral',
+      bg: '#f2f1ec',
+      surface: '#faf9f5',
+      fg: '#17191f',
+      accent: '#1c4ed8',
+      accent2: '#d94e2a',
+    },
+    {
+      value: 'graphite-dark',
+      label: 'Warm Graphite',
+      note: 'Matte charcoal, mint & honey',
+      bg: '#1f1f1d',
+      surface: '#272724',
+      fg: '#ebe9e2',
+      accent: '#5cc9a0',
+      accent2: '#e8a45c',
+    },
+    {
+      value: 'matcha-riso',
+      label: 'Matcha Riso',
+      note: 'Dimmed sage, pine & coral',
+      bg: '#e3e7de',
+      surface: '#edf0e8',
+      fg: '#17211c',
+      accent: '#146b63',
+      accent2: '#d44727',
+    },
   ];
+
+  const DOCK_THEME_ICONS = {
+    'studio-light': '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3.2" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>',
+    'graphite-dark': '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M12.8 9.6A5.2 5.2 0 0 1 6.4 3.2a5.4 5.4 0 1 0 6.4 6.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    'matcha-riso': '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M13 3c-4.5.3-8.5 2.7-9.2 8.2C7.8 11 12.2 8.8 13 3Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path d="M3.2 12.8c2-2 4.6-3.7 7.6-5.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>',
+  };
+
+  function syncDockThemeIcon() {
+    if (!dockThemeIcon) return;
+    dockThemeIcon.innerHTML = DOCK_THEME_ICONS[state.theme] || DOCK_THEME_ICONS['studio-light'];
+    const current = BUILTIN_THEMES.find((t) => t.value === state.theme);
+    const nextIdx = BUILTIN_THEMES.findIndex((t) => t.value === state.theme);
+    const next = BUILTIN_THEMES[(nextIdx + 1) % BUILTIN_THEMES.length];
+    if (dockThemeBtn) {
+      dockThemeBtn.title = `Theme: ${current?.label || state.theme} — click for ${next.label}`;
+    }
+  }
 
   function populateThemeSwatches() {
     themeSwatches.innerHTML = '';
-    const addSwatch = (id, label, dotBg, dotBorder) => {
+    const addSwatch = (item) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'theme-swatch-btn' + (state.theme === id ? ' active' : '');
-      btn.setAttribute('aria-pressed', String(state.theme === id));
+      btn.className = 'theme-swatch-btn' + (state.theme === item.value ? ' active' : '');
+      btn.setAttribute('aria-pressed', String(state.theme === item.value));
 
-      const dot = document.createElement('span');
-      dot.className = 'swatch-dot';
-      dot.style.background = dotBg;
-      if (dotBorder) dot.style.borderColor = dotBorder;
+      const preview = document.createElement('span');
+      preview.className = 'swatch-preview';
+      preview.style.background = item.bg;
+      const line1 = document.createElement('span');
+      line1.className = 'swatch-line';
+      line1.style.background = item.fg;
+      const line2 = document.createElement('span');
+      line2.className = 'swatch-line short';
+      line2.style.background = item.fg;
+      const sparks = document.createElement('span');
+      sparks.className = 'swatch-sparks';
+      const s1 = document.createElement('span');
+      s1.className = 'swatch-spark';
+      s1.style.background = item.accent;
+      const s2 = document.createElement('span');
+      s2.className = 'swatch-spark';
+      s2.style.background = item.accent2 || item.accent;
+      sparks.appendChild(s1);
+      sparks.appendChild(s2);
+      preview.appendChild(line1);
+      preview.appendChild(line2);
+      preview.appendChild(sparks);
 
-      const text = document.createElement('span');
-      text.textContent = label;
+      const textWrap = document.createElement('span');
+      textWrap.className = 'swatch-text';
+      const nameEl = document.createElement('span');
+      nameEl.className = 'swatch-name';
+      nameEl.textContent = item.label;
+      textWrap.appendChild(nameEl);
+      if (item.note) {
+        const noteEl = document.createElement('span');
+        noteEl.className = 'swatch-note';
+        noteEl.textContent = item.note;
+        textWrap.appendChild(noteEl);
+      }
 
-      btn.appendChild(dot);
-      btn.appendChild(text);
-      btn.addEventListener('click', () => applyTheme(id));
+      btn.appendChild(preview);
+      btn.appendChild(textWrap);
+      btn.addEventListener('click', () => applyTheme(item.value, true));
       themeSwatches.appendChild(btn);
     };
 
-    for (const item of BUILTIN_THEMES) {
-      addSwatch(item.value, item.label, `linear-gradient(135deg, ${item.bg} 55%, ${item.accent} 55%)`, item.accent);
-    }
+    for (const item of BUILTIN_THEMES) addSwatch(item);
     for (const ct of state.customThemes) {
-      addSwatch(ct.id, ct.label, 'linear-gradient(135deg, var(--pm-surface-alt) 50%, var(--pm-accent) 50%)');
+      addSwatch({
+        value: ct.id,
+        label: ct.label,
+        note: 'Custom CSS theme',
+        bg: 'var(--pm-surface-alt)',
+        fg: 'var(--pm-fg)',
+        accent: 'var(--pm-accent)',
+        accent2: 'var(--pm-accent-2)',
+      });
     }
   }
 
@@ -354,7 +459,17 @@
     populateThemeSwatches();
   }
 
-  async function applyTheme(theme) {
+  let themeSwitchTimer = null;
+  function pulseThemeTransition() {
+    clearTimeout(themeSwitchTimer);
+    document.documentElement.classList.add('is-theme-switching');
+    themeSwitchTimer = setTimeout(() => {
+      document.documentElement.classList.remove('is-theme-switching');
+    }, 240);
+  }
+
+  async function applyTheme(theme, animate = false) {
+    if (animate) pulseThemeTransition();
     if (typeof theme === 'string' && theme.startsWith('custom:')) {
       const fname = theme.slice('custom:'.length);
       try {
@@ -365,6 +480,7 @@
         localStorage.setItem(THEME_KEY, state.theme);
         document.documentElement.dataset.readerTheme = state.theme;
         populateThemeSwatches();
+        syncDockThemeIcon();
         syncBodyOverrides();
         reRenderMermaidNodes();
         reRenderVegaPlots();
@@ -375,24 +491,30 @@
     }
 
     customThemeStyle.textContent = '';
-    state.theme = VALID_THEMES.has(theme) ? theme : 'ochre';
+    const resolved = VALID_THEMES.has(theme) ? theme : (LEGACY_THEME_MAP[theme] || 'studio-light');
+    state.theme = resolved;
     localStorage.setItem(THEME_KEY, state.theme);
     document.documentElement.dataset.readerTheme = state.theme;
     populateThemeSwatches();
+    syncDockThemeIcon();
     syncBodyOverrides();
     reRenderMermaidNodes();
     reRenderVegaPlots();
   }
 
   function applyFont(font) {
-    state.font = font === 'sans' ? 'sans' : 'serif';
+    const valid = font === 'editorial' || font === 'lab' ? font : (font === 'serif' ? 'editorial' : 'crisp');
+    state.font = valid;
     localStorage.setItem(FONT_KEY, state.font);
     document.documentElement.dataset.font = state.font;
-    const isSerif = state.font === 'serif';
-    fontSerifBtn.classList.toggle('active', isSerif);
-    fontSerifBtn.setAttribute('aria-pressed', String(isSerif));
-    fontSansBtn.classList.toggle('active', !isSerif);
-    fontSansBtn.setAttribute('aria-pressed', String(!isSerif));
+    const setBtn = (btn, active) => {
+      if (!btn) return;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    };
+    setBtn(fontCrispBtn, valid === 'crisp');
+    setBtn(fontEditorialBtn, valid === 'editorial');
+    setBtn(fontLabBtn, valid === 'lab');
   }
 
   function applyFontScale(scale) {
@@ -499,8 +621,9 @@
     reader.readAsText(file);
   });
 
-  fontSerifBtn.addEventListener('click', () => applyFont('serif'));
-  fontSansBtn.addEventListener('click', () => applyFont('sans'));
+  fontCrispBtn.addEventListener('click', () => applyFont('crisp'));
+  fontEditorialBtn.addEventListener('click', () => applyFont('editorial'));
+  fontLabBtn.addEventListener('click', () => applyFont('lab'));
   fontDecBtn.addEventListener('click', () => applyFontScale(state.fontScale - 0.05));
   fontResetBtn.addEventListener('click', () => applyFontScale(1));
   fontIncBtn.addEventListener('click', () => applyFontScale(state.fontScale + 0.05));
@@ -527,48 +650,79 @@
     applyPinned(state.pinned);
   }
 
-  // ---------- Outline & Aa Settings Popovers ----------
-  function setTocOpen(open) {
+  // ---------- Outline & Aa Settings Popovers (+ Reading Dock Anchoring) ----------
+  function setTocOpen(open, fromDock = false) {
     if (open) setSettingsOpen(false);
+    tocDrawer.classList.toggle('from-dock', Boolean(open && fromDock));
     tocDrawer.classList.toggle('hidden', !open);
     tocBtn.setAttribute('aria-expanded', String(open));
     tocBtn.classList.toggle('active', open);
-    if (open) setBarRevealed(true);
+    dockTocBtn?.setAttribute('aria-expanded', String(open));
+    dockTocBtn?.classList.toggle('active', open);
+    if (open && !fromDock) setBarRevealed(true);
     else scheduleHide();
   }
 
-  function setSettingsOpen(open) {
+  function setSettingsOpen(open, fromDock = false) {
     if (open && !tocDrawer.classList.contains('hidden')) {
       tocDrawer.classList.add('hidden');
+      tocDrawer.classList.remove('from-dock');
       tocBtn.setAttribute('aria-expanded', 'false');
       tocBtn.classList.remove('active');
+      dockTocBtn?.setAttribute('aria-expanded', 'false');
+      dockTocBtn?.classList.remove('active');
     }
+    settingsPopover.classList.toggle('from-dock', Boolean(open && fromDock));
     settingsPopover.classList.toggle('hidden', !open);
     settingsBtn.setAttribute('aria-expanded', String(open));
     settingsBtn.classList.toggle('active', open);
-    if (open) setBarRevealed(true);
+    dockSettingsBtn?.setAttribute('aria-expanded', String(open));
+    dockSettingsBtn?.classList.toggle('active', open);
+    if (open && !fromDock) setBarRevealed(true);
     else scheduleHide();
   }
 
   tocBtn.addEventListener('click', (e) => {
-    setTocOpen(tocDrawer.classList.contains('hidden'));
+    setTocOpen(tocDrawer.classList.contains('hidden'), false);
     if (e.detail > 0) tocBtn.blur();
   });
   tocClose.addEventListener('click', () => setTocOpen(false));
 
   settingsBtn.addEventListener('click', (e) => {
-    setSettingsOpen(settingsPopover.classList.contains('hidden'));
+    setSettingsOpen(settingsPopover.classList.contains('hidden'), false);
     if (e.detail > 0) settingsBtn.blur();
+  });
+
+  dockTocBtn?.addEventListener('click', (e) => {
+    setTocOpen(tocDrawer.classList.contains('hidden'), true);
+    if (e.detail > 0) dockTocBtn.blur();
+  });
+  dockSettingsBtn?.addEventListener('click', (e) => {
+    setSettingsOpen(settingsPopover.classList.contains('hidden'), true);
+    if (e.detail > 0) dockSettingsBtn.blur();
+  });
+  dockLibBtn?.addEventListener('click', (e) => {
+    openLibraryModal();
+    if (e.detail > 0) dockLibBtn.blur();
+  });
+  dockThemeBtn?.addEventListener('click', (e) => {
+    const idx = BUILTIN_THEMES.findIndex((t) => t.value === state.theme);
+    const next = BUILTIN_THEMES[(idx + 1) % BUILTIN_THEMES.length];
+    applyTheme(next.value, true);
+    showToast(next.label, 1200);
+    if (e.detail > 0) dockThemeBtn.blur();
   });
 
   document.addEventListener('click', (e) => {
     if (!settingsPopover.classList.contains('hidden')) {
-      if (!settingsPopover.contains(e.target) && !settingsBtn.contains(e.target)) {
+      const hitBtn = settingsBtn.contains(e.target) || dockSettingsBtn?.contains(e.target);
+      if (!settingsPopover.contains(e.target) && !hitBtn) {
         setSettingsOpen(false);
       }
     }
     if (!tocDrawer.classList.contains('hidden')) {
-      if (!tocDrawer.contains(e.target) && !tocBtn.contains(e.target)) {
+      const hitBtn = tocBtn.contains(e.target) || dockTocBtn?.contains(e.target);
+      if (!tocDrawer.contains(e.target) && !hitBtn) {
         setTocOpen(false);
       }
     }
@@ -611,6 +765,9 @@
     for (const h2 of h2s) {
       const body = document.createElement('div');
       body.className = 'section-body';
+      const inner = document.createElement('div');
+      inner.className = 'section-body-inner';
+      body.appendChild(inner);
       const toWrap = [];
       let cur = h2.nextElementSibling;
       while (cur && cur.tagName !== 'H1' && cur.tagName !== 'H2' && !cur.classList.contains('footnotes')) {
@@ -620,7 +777,7 @@
       if (!toWrap.length) continue;
 
       h2.parentNode.insertBefore(body, toWrap[0]);
-      for (const el of toWrap) body.appendChild(el);
+      for (const el of toWrap) inner.appendChild(el);
 
       h2.classList.add('is-collapsible');
       const pill = document.createElement('span');
@@ -706,20 +863,42 @@
   function updateScrollUi() {
     if (state.editing || !docEl.innerHTML) {
       readProgress.style.width = '0%';
+      if (dockRingFill) dockRingFill.style.strokeDashoffset = '47.12';
       return;
     }
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const pct = maxScroll > 20 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
     readProgress.style.width = `${pct.toFixed(1)}%`;
+    if (dockRingFill) {
+      const circ = 47.12;
+      dockRingFill.style.strokeDashoffset = String((circ * (1 - pct / 100)).toFixed(2));
+    }
 
-    const headings = [...docEl.querySelectorAll('h1[id], h2[id], h3[id]')].filter((h) => h.offsetParent !== null);
-    let activeId = headings[0]?.id || '';
+    const headings = [...docEl.querySelectorAll('h1[id]:not(.is-deduped-h1), h2[id], h3[id]')].filter(
+      (h) => h.offsetParent !== null
+    );
+    let activeHeading = headings[0] || null;
     for (const h of headings) {
-      if (h.getBoundingClientRect().top <= 100) {
-        activeId = h.id;
+      if (h.getBoundingClientRect().top <= 110) {
+        activeHeading = h;
       } else {
         break;
       }
+    }
+    const activeId = activeHeading?.id || '';
+    if (dockChapterLabel) {
+      let labelText = '';
+      if (activeHeading && window.scrollY > 80) {
+        labelText = [...activeHeading.childNodes]
+          .filter((n) => n.nodeType === Node.TEXT_NODE || (n.nodeType === Node.ELEMENT_NODE && !n.classList.contains('section-toggle-icon') && !n.classList.contains('section-folded-pill')))
+          .map((n) => n.textContent || '')
+          .join('')
+          .trim();
+      }
+      if (!labelText) {
+        labelText = state.renderedTitle || 'Outline';
+      }
+      dockChapterLabel.textContent = labelText;
     }
     for (const li of tocList.querySelectorAll('.toc-item')) {
       const a = li.querySelector('a');
@@ -821,16 +1000,22 @@
       if (author) {
         const span = document.createElement('span');
         span.className = 'fm-meta-item';
-        span.textContent = dateStr ? `· ${author}` : author;
+        span.textContent = dateStr ? `/ ${author}` : author;
         footer.appendChild(span);
       }
       if (tags.length) {
         const tagList = document.createElement('div');
         tagList.className = 'fm-tags';
         for (const tag of tags) {
-          const pill = document.createElement('span');
+          const pill = document.createElement('button');
+          pill.type = 'button';
           pill.className = 'fm-tag';
+          pill.title = `Filter library by #${tag}`;
           pill.textContent = `#${tag}`;
+          pill.addEventListener('click', () => {
+            state.libTag = tag;
+            openLibraryModal();
+          });
           tagList.appendChild(pill);
         }
         footer.appendChild(tagList);
@@ -1014,7 +1199,14 @@
     if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
     try {
       await copyTextToClipboard(mathEl.dataset.latex);
-      showToast('LaTeX copied');
+      const rect = mathEl.getBoundingClientRect();
+      const pill = document.createElement('span');
+      pill.className = 'math-copy-pill';
+      pill.textContent = 'Copied TeX ✓';
+      pill.style.left = `${Math.min(window.innerWidth - 60, Math.max(60, rect.left + rect.width / 2))}px`;
+      pill.style.top = `${Math.max(24, rect.top - 6)}px`;
+      document.body.appendChild(pill);
+      setTimeout(() => pill.remove(), 900);
     } catch {
       showToast('Could not copy LaTeX');
     }
@@ -1741,8 +1933,9 @@
         const boxes = directItems.map((li) => li.querySelector(':scope > input[type="checkbox"]')).filter(Boolean);
         const done = boxes.filter((b) => b.checked).length;
         const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
-        progLabel.textContent = `${done} / ${boxes.length} completed`;
+        progLabel.textContent = pct === 100 ? `All ${boxes.length} done ✓` : `${done} / ${boxes.length} completed`;
         fill.style.width = `${pct}%`;
+        wrap.classList.toggle('is-complete', pct === 100 && boxes.length > 0);
       };
 
       progressUpdaters.set(ul, updateProgress);
@@ -1878,8 +2071,19 @@
       const header = document.createElement('div');
       header.className = 'code-header';
 
+      const langLabelWrap = document.createElement('span');
+      langLabelWrap.className = 'code-lang-wrap';
+      const langDot = document.createElement('span');
+      langDot.className = 'code-lang-dot';
+      const langLower = (lang || 'text').toLowerCase();
+      if (/^(?:py|python|sh|bash|zsh|shell)$/.test(langLower)) langDot.style.background = 'var(--pm-accent-3)';
+      else if (/^(?:js|ts|jsx|tsx|json|yaml|yml|toml|diff)$/.test(langLower)) langDot.style.background = 'var(--pm-accent-2)';
+      else if (/^(?:text|txt|log|md|markdown)$/.test(langLower)) langDot.style.background = 'var(--pm-fg-muted)';
       const langLabel = document.createElement('span');
-      langLabel.textContent = lang || 'text';
+      langLabel.textContent = langLower;
+      langLabelWrap.appendChild(langDot);
+      langLabelWrap.appendChild(langLabel);
+
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
       copyBtn.className = 'code-copy';
@@ -1887,16 +2091,18 @@
       copyBtn.addEventListener('click', async () => {
         try {
           await copyTextToClipboard(code.textContent || '');
-          copyBtn.textContent = 'Copied';
+          copyBtn.textContent = '✓ Copied';
+          copyBtn.classList.add('is-copied');
           setTimeout(() => {
             copyBtn.textContent = 'Copy';
+            copyBtn.classList.remove('is-copied');
           }, 1400);
         } catch {
           copyBtn.textContent = 'Failed';
         }
       });
 
-      header.appendChild(langLabel);
+      header.appendChild(langLabelWrap);
       header.appendChild(copyBtn);
       pre.parentNode.insertBefore(frame, pre);
       frame.appendChild(header);
@@ -1937,7 +2143,7 @@
   function buildOutline(root) {
     tocList.innerHTML = '';
     const seen = new Map();
-    const headings = [...root.querySelectorAll('h1, h2, h3')];
+    const headings = [...root.querySelectorAll('h1:not(.is-deduped-h1), h2, h3')];
     if (!headings.length) {
       const li = document.createElement('li');
       li.className = 'toc-empty';
@@ -2428,6 +2634,7 @@
     sourceTextarea.readOnly = !isDisk;
     docEl.classList.add('hidden');
     frontmatterCard.classList.add('hidden');
+    readingDock?.classList.add('hidden');
     editorShell.classList.remove('hidden');
     sourceTextarea.focus();
   }
@@ -2437,6 +2644,7 @@
     editorShell.classList.add('hidden');
     docEl.classList.remove('hidden');
     if (frontmatterCard.innerHTML) frontmatterCard.classList.remove('hidden');
+    if (docEl.innerHTML) readingDock?.classList.remove('hidden');
   }
 
   async function saveEditedSource() {
@@ -2516,10 +2724,39 @@
     }
   });
 
+  function normalizeTitleTokens(str) {
+    return String(str || '')
+      .toLowerCase()
+      .replace(/[\u2013\u2014\-_:()[\]{}/.,!?"'`]+/g, ' ')
+      .split(/\s+/)
+      .filter((t) => t.length >= 2);
+  }
+
+  function isDuplicateMastheadHeading(fmTitle, h1Text) {
+    const a = normalizeTitleTokens(fmTitle);
+    const b = normalizeTitleTokens(h1Text);
+    if (!a.length || !b.length) return false;
+    const aj = a.join(' ');
+    const bj = b.join(' ');
+    if (aj === bj || bj.startsWith(aj) || aj.startsWith(bj)) return true;
+    const setA = new Set(a);
+    const setB = new Set(b);
+    let shared = 0;
+    for (const tok of setA) if (setB.has(tok)) shared += 1;
+    const overlap = shared / Math.min(setA.size, setB.size);
+    return overlap >= 0.7;
+  }
+
+  function formatSentenceBadge(badge) {
+    const clean = String(badge || '').trim();
+    if (!clean) return 'Document';
+    return clean.toLowerCase().replace(/^\w/, (c) => c.toUpperCase());
+  }
+
   function computeReadingStats(mdText) {
     const words = mdText.trim() ? mdText.trim().split(/\s+/).length : 0;
     const mins = Math.max(1, Math.round(words / 220));
-    return `${words.toLocaleString()} words · ${mins} min read`;
+    return { words: `${words.toLocaleString()} words`, mins: `${mins} min read` };
   }
 
   function renderDocument({ title, badge, content, docKey, preserveScroll = false }) {
@@ -2537,15 +2774,29 @@
     renderFrontmatterCard(meta);
 
     docMeta.classList.remove('hidden');
-    metaBadge.textContent = badge;
+    metaBadge.textContent = formatSentenceBadge(badge);
     metaName.textContent = title;
-    metaStats.textContent = computeReadingStats(body);
+    const stats = computeReadingStats(body);
+    metaStats.innerHTML = '';
+    const wordsSpan = document.createElement('span');
+    wordsSpan.textContent = stats.words;
+    const minsSpan = document.createElement('span');
+    minsSpan.textContent = stats.mins;
+    metaStats.appendChild(wordsSpan);
+    metaStats.appendChild(minsSpan);
 
     const { text: protectedMd, mathItems, footnotes } = preprocessMarkdown(body);
     const safeHtml = sanitizeHtmlToString(parseMarkdown(protectedMd));
     const fragment = htmlToFragment(injectMathPlaceholders(safeHtml, mathItems));
     docEl.innerHTML = '';
     docEl.appendChild(fragment);
+
+    // Deduplicate redundant first H1 when YAML frontmatter already displays the masthead title
+    const fmTitle = typeof meta?.title === 'string' ? meta.title.trim() : '';
+    const firstEl = docEl.firstElementChild;
+    if (fmTitle && firstEl?.tagName === 'H1' && isDuplicateMastheadHeading(fmTitle, firstEl.textContent || '')) {
+      firstEl.classList.add('is-deduped-h1');
+    }
 
     appendFootnotesSection(docEl, footnotes);
     transformCallouts(docEl);
@@ -2561,8 +2812,9 @@
     renderVegaPlots();
 
     state.renderedContent = content;
-    state.renderedTitle = title;
+    state.renderedTitle = fmTitle || title;
     state.renderedBadge = badge;
+    readingDock?.classList.remove('hidden');
     const targetY = preserveScroll ? scrollY : loadScrollPos(state.currentDocKey);
     window.scrollTo(0, targetY);
     updateScrollUi();
@@ -2571,10 +2823,12 @@
   function showEmptyState() {
     docMeta.classList.add('hidden');
     frontmatterCard.classList.add('hidden');
+    readingDock?.classList.add('hidden');
     docEl.innerHTML = '';
     tocList.innerHTML = '<li class="toc-empty">No headings in this document.</li>';
     emptyState.classList.remove('hidden');
     readProgress.style.width = '0%';
+    if (dockRingFill) dockRingFill.style.strokeDashoffset = '47.12';
   }
 
   // ---------- File Selector & Loading ----------

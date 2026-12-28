@@ -1,5 +1,5 @@
 /*
- * Pretty Markdown — Custom Theme Template
+ * Pretty Markdown — Custom Theme Template (v4)
  *
  * 1. Copy this file to `themes/my-theme.css` (or use "+ Add .css" in Settings).
  * 2. Replace `my-theme` in the selector below with your filename (without `.css`).
@@ -7,58 +7,78 @@
  */
 
 html[data-reader-theme="my-theme"] {
-  /* Core surfaces & text */
-  --pm-bg: #1e2024;
-  --pm-surface: #26292f;
-  --pm-surface-alt: #2f333b;
-  --pm-toolbar-bg: rgba(30, 32, 36, 0.92);
-  --pm-fg: #e6e8ec;
-  --pm-fg-muted: #9aa2b1;
+  /* Core surfaces & ink */
+  --pm-bg: #1f1f1d;
+  --pm-surface: #272724;
+  --pm-surface-alt: #30302c;
+  --pm-toolbar-bg: rgba(31, 31, 29, 0.92);
+  --pm-fg: #ebe9e2;
+  --pm-fg-muted: #9c9a91;
 
-  /* Accents & headings */
-  --pm-accent: #e09f3e;
-  --pm-accent-soft: rgba(224, 159, 62, 0.16);
-  --pm-h1: #f5f7fa;
-  --pm-h1-rule: #e09f3e;
-  --pm-h2: #e6e8ec;
-  --pm-h2-bar: #e09f3e;
-  --pm-h3: #8ecae6;
-  --pm-h4: #b8c0cc;
+  /* Tri-accent palette (primary, playful spark, calm secondary) */
+  --pm-accent: #5cc9a0;
+  --pm-accent-2: #e8a45c;
+  --pm-accent-3: #78b4e8;
+  --pm-accent-soft: rgba(92, 201, 160, 0.13);
+  --pm-accent-fg: #141917;
 
-  /* Borders, code, quotes, highlights, shadows */
-  --pm-border: #3a3f4a;
-  --pm-border-strong: #4e5564;
-  --pm-code-bg: #17191c;
-  --pm-code-header-bg: #24272d;
-  --pm-code-fg: #e6e8ec;
-  --pm-quote-bg: rgba(38, 41, 47, 0.85);
-  --pm-mark-bg: rgba(224, 159, 62, 0.28);
-  --pm-mark-fg: #f7d688;
-  --pm-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --pm-shadow-md: 0 14px 36px rgba(0, 0, 0, 0.55);
+  /* Headings & rules */
+  --pm-h1: #f4f2ec;
+  --pm-h1-rule: #3c3c36;
+  --pm-h2: #f0eee7;
+  --pm-h2-bar: #5cc9a0;
+  --pm-h3: #83d4b5;
+  --pm-h4: #a5a399;
+
+  /* Borders, tactile grain, dock & shadows */
+  --pm-border: #353531;
+  --pm-border-strong: #474741;
+  --pm-surface-rim: rgba(255, 255, 255, 0.05);
+  --pm-grain-opacity: 0.025;
+  --pm-dock-bg: rgba(39, 39, 36, 0.94);
+  --pm-dock-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+
+  /* Code, quotes, highlights, shadows */
+  --pm-inline-code-bg: #2c2f2c;
+  --pm-inline-code-fg: #c1e8d8;
+  --pm-code-bg: #161614;
+  --pm-code-header-bg: #21211e;
+  --pm-code-fg: #e6e4dc;
+  --pm-quote-bg: transparent;
+  --pm-mark-bg: rgba(232, 164, 92, 0.24);
+  --pm-mark-fg: #f4ca89;
+  --pm-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.26);
+  --pm-shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
 
   /* Syntax highlighting tokens */
-  --pm-hl-comment: #7f8794;
-  --pm-hl-keyword: #f28482;
-  --pm-hl-string: #95d5b2;
-  --pm-hl-number: #f6bd60;
-  --pm-hl-title: #8ecae6;
-  --pm-hl-attr: #f5cac3;
-  --pm-hl-meta: #cdb4db;
+  --pm-hl-comment: #85837a;
+  --pm-hl-keyword: #e98074;
+  --pm-hl-string: #7bd1a8;
+  --pm-hl-number: #e8b36b;
+  --pm-hl-title: #7eb6eb;
+  --pm-hl-attr: #c8d1b5;
+  --pm-hl-meta: #bfa2db;
 
-  /* Callout accents */
-  --pm-c-note: #72a8d8;
-  --pm-c-note-bg: rgba(114, 168, 216, 0.12);
-  --pm-c-tip: #7bc994;
-  --pm-c-tip-bg: rgba(123, 201, 148, 0.12);
-  --pm-c-important: #c39bd3;
-  --pm-c-important-bg: rgba(195, 155, 211, 0.12);
-  --pm-c-warning: #e6b05c;
-  --pm-c-warning-bg: rgba(230, 176, 92, 0.13);
-  --pm-c-caution: #e57373;
-  --pm-c-caution-bg: rgba(229, 115, 115, 0.13);
-  --pm-c-example: #6ec6be;
-  --pm-c-example-bg: rgba(110, 198, 190, 0.12);
-  --pm-c-question: #e0b862;
-  --pm-c-question-bg: rgba(224, 184, 98, 0.12);
+  /* Callout accents & soft tinted surfaces */
+  --pm-c-note: #7eb6eb;
+  --pm-c-note-bg: rgba(126, 182, 235, 0.09);
+  --pm-c-note-border: rgba(126, 182, 235, 0.26);
+  --pm-c-tip: #69c99d;
+  --pm-c-tip-bg: rgba(105, 201, 157, 0.09);
+  --pm-c-tip-border: rgba(105, 201, 157, 0.26);
+  --pm-c-important: #c29ee0;
+  --pm-c-important-bg: rgba(194, 158, 224, 0.09);
+  --pm-c-important-border: rgba(194, 158, 224, 0.26);
+  --pm-c-warning: #e8b05c;
+  --pm-c-warning-bg: rgba(232, 176, 92, 0.1);
+  --pm-c-warning-border: rgba(232, 176, 92, 0.28);
+  --pm-c-caution: #e87b70;
+  --pm-c-caution-bg: rgba(232, 123, 112, 0.1);
+  --pm-c-caution-border: rgba(232, 123, 112, 0.28);
+  --pm-c-example: #6cc4bc;
+  --pm-c-example-bg: rgba(108, 196, 188, 0.09);
+  --pm-c-example-border: rgba(108, 196, 188, 0.26);
+  --pm-c-question: #e0b96e;
+  --pm-c-question-bg: rgba(224, 185, 110, 0.09);
+  --pm-c-question-border: rgba(224, 185, 110, 0.26);
 }
