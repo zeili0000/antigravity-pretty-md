@@ -126,20 +126,8 @@
   const mermaidZoomFit = $('mermaid-zoom-fit');
   const mermaidModalClose = $('mermaid-modal-close');
 
-  const readerShell = $('reader-shell');
-  const marginToc = $('margin-toc');
-  const marginTocList = $('margin-toc-list');
-  const marginTocPct = $('margin-toc-pct');
-
-  const readingDock = $('reading-dock');
-  const dockTocBtn = $('dock-toc-btn');
-  const dockRingFill = $('dock-ring-fill');
-  const dockChapterLabel = $('dock-chapter-label');
-  const dockThemeBtn = $('dock-theme-btn');
-  const dockThemeIcon = $('dock-theme-icon');
-  const dockThemeLabel = $('dock-theme-label');
-  const dockLibBtn = $('dock-lib-btn');
-  const dockSettingsBtn = $('dock-settings-btn');
+  const themeCycleBtn = $('theme-cycle-btn');
+  const themeCycleIcon = $('theme-cycle-icon');
 
   const params = new URLSearchParams(location.search);
   const state = {
@@ -389,25 +377,22 @@
     },
   ];
 
-  const DOCK_THEME_ICONS = {
+  const THEME_ICONS = {
     'atelier-print': '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 2.5h10v11H3z" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
     'swiss-manual': '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2.5" y="2.5" width="4.5" height="4.5" fill="currentColor"/><rect x="9" y="2.5" width="4.5" height="4.5" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="9" width="4.5" height="4.5" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="9" width="4.5" height="4.5" fill="#ff4d00"/></svg>',
     'nocturne-lab': '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M12.8 9.6A5.2 5.2 0 0 1 6.4 3.2a5.4 5.4 0 1 0 6.4 6.4Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/></svg>',
     'riso-play': '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="6.2" cy="8" r="3.6" fill="#1f4ec9" fill-opacity="0.88"/><circle cx="9.8" cy="8" r="3.6" fill="#de4530" fill-opacity="0.88"/></svg>',
   };
 
-  function syncDockThemeIcon() {
-    if (dockThemeIcon) {
-      dockThemeIcon.innerHTML = DOCK_THEME_ICONS[state.theme] || DOCK_THEME_ICONS['atelier-print'];
+  function syncTopbarThemeIcon() {
+    if (themeCycleIcon) {
+      themeCycleIcon.innerHTML = THEME_ICONS[state.theme] || THEME_ICONS['atelier-print'];
     }
     const current = BUILTIN_THEMES.find((t) => t.value === state.theme);
     const nextIdx = BUILTIN_THEMES.findIndex((t) => t.value === state.theme);
     const next = BUILTIN_THEMES[(nextIdx + 1) % BUILTIN_THEMES.length];
-    if (dockThemeLabel) {
-      dockThemeLabel.textContent = current?.short || 'Theme';
-    }
-    if (dockThemeBtn) {
-      dockThemeBtn.title = `Theme: ${current?.label || state.theme} — click for ${next.label}`;
+    if (themeCycleBtn) {
+      themeCycleBtn.title = `Theme: ${current?.label || state.theme} — click for ${next.label}`;
     }
   }
 
@@ -507,7 +492,7 @@
         localStorage.setItem(THEME_KEY, state.theme);
         document.documentElement.dataset.readerTheme = state.theme;
         populateThemeSwatches();
-        syncDockThemeIcon();
+        syncTopbarThemeIcon();
         syncBodyOverrides();
         reRenderMermaidNodes();
         reRenderVegaPlots();
@@ -523,7 +508,7 @@
     localStorage.setItem(THEME_KEY, state.theme);
     document.documentElement.dataset.readerTheme = state.theme;
     populateThemeSwatches();
-    syncDockThemeIcon();
+    syncTopbarThemeIcon();
     syncBodyOverrides();
     reRenderMermaidNodes();
     reRenderVegaPlots();
@@ -682,79 +667,56 @@
     applyPinned(state.pinned);
   }
 
-  // ---------- Outline & Aa Settings Popovers (+ Reading Dock Anchoring) ----------
-  function setTocOpen(open, fromDock = false) {
+  // ---------- Outline & Aa Settings Popovers ----------
+  function setTocOpen(open) {
     if (open) setSettingsOpen(false);
-    tocDrawer.classList.toggle('from-dock', Boolean(open && fromDock));
     tocDrawer.classList.toggle('hidden', !open);
     tocBtn.setAttribute('aria-expanded', String(open));
     tocBtn.classList.toggle('active', open);
-    dockTocBtn?.setAttribute('aria-expanded', String(open));
-    dockTocBtn?.classList.toggle('active', open);
-    if (open && !fromDock) setBarRevealed(true);
+    if (open) setBarRevealed(true);
     else scheduleHide();
   }
 
-  function setSettingsOpen(open, fromDock = false) {
+  function setSettingsOpen(open) {
     if (open && !tocDrawer.classList.contains('hidden')) {
       tocDrawer.classList.add('hidden');
-      tocDrawer.classList.remove('from-dock');
       tocBtn.setAttribute('aria-expanded', 'false');
       tocBtn.classList.remove('active');
-      dockTocBtn?.setAttribute('aria-expanded', 'false');
-      dockTocBtn?.classList.remove('active');
     }
-    settingsPopover.classList.toggle('from-dock', Boolean(open && fromDock));
     settingsPopover.classList.toggle('hidden', !open);
     settingsBtn.setAttribute('aria-expanded', String(open));
     settingsBtn.classList.toggle('active', open);
-    dockSettingsBtn?.setAttribute('aria-expanded', String(open));
-    dockSettingsBtn?.classList.toggle('active', open);
-    if (open && !fromDock) setBarRevealed(true);
+    if (open) setBarRevealed(true);
     else scheduleHide();
   }
 
+  themeCycleBtn?.addEventListener('click', (e) => {
+    const idx = BUILTIN_THEMES.findIndex((t) => t.value === state.theme);
+    const next = BUILTIN_THEMES[(idx + 1) % BUILTIN_THEMES.length];
+    applyTheme(next.value, true);
+    showToast(next.label, 1200);
+    if (e.detail > 0) themeCycleBtn.blur();
+  });
+
   tocBtn.addEventListener('click', (e) => {
-    setTocOpen(tocDrawer.classList.contains('hidden'), false);
+    setTocOpen(tocDrawer.classList.contains('hidden'));
     if (e.detail > 0) tocBtn.blur();
   });
   tocClose.addEventListener('click', () => setTocOpen(false));
 
   settingsBtn.addEventListener('click', (e) => {
-    setSettingsOpen(settingsPopover.classList.contains('hidden'), false);
+    setSettingsOpen(settingsPopover.classList.contains('hidden'));
     if (e.detail > 0) settingsBtn.blur();
-  });
-
-  dockTocBtn?.addEventListener('click', (e) => {
-    setTocOpen(tocDrawer.classList.contains('hidden'), true);
-    if (e.detail > 0) dockTocBtn.blur();
-  });
-  dockSettingsBtn?.addEventListener('click', (e) => {
-    setSettingsOpen(settingsPopover.classList.contains('hidden'), true);
-    if (e.detail > 0) dockSettingsBtn.blur();
-  });
-  dockLibBtn?.addEventListener('click', (e) => {
-    openLibraryModal();
-    if (e.detail > 0) dockLibBtn.blur();
-  });
-  dockThemeBtn?.addEventListener('click', (e) => {
-    const idx = BUILTIN_THEMES.findIndex((t) => t.value === state.theme);
-    const next = BUILTIN_THEMES[(idx + 1) % BUILTIN_THEMES.length];
-    applyTheme(next.value, true);
-    showToast(next.label, 1200);
-    if (e.detail > 0) dockThemeBtn.blur();
   });
 
   document.addEventListener('click', (e) => {
     if (!settingsPopover.classList.contains('hidden')) {
-      const hitBtn = settingsBtn.contains(e.target) || dockSettingsBtn?.contains(e.target);
-      if (!settingsPopover.contains(e.target) && !hitBtn) {
+      if (!settingsPopover.contains(e.target) && !settingsBtn.contains(e.target)) {
         setSettingsOpen(false);
       }
     }
     if (!tocDrawer.classList.contains('hidden')) {
-      const hitBtn = tocBtn.contains(e.target) || dockTocBtn?.contains(e.target);
-      if (!tocDrawer.contains(e.target) && !hitBtn) {
+      if (!tocDrawer.contains(e.target) && !tocBtn.contains(e.target)) {
         setTocOpen(false);
       }
     }
@@ -918,18 +880,11 @@
   function updateScrollUi() {
     if (state.editing || !docEl.innerHTML) {
       readProgress.style.width = '0%';
-      if (dockRingFill) dockRingFill.style.strokeDashoffset = '47.12';
-      if (marginTocPct) marginTocPct.textContent = '0%';
       return;
     }
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const pct = maxScroll > 20 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
     readProgress.style.width = `${pct.toFixed(1)}%`;
-    if (marginTocPct) marginTocPct.textContent = `${Math.round(pct)}%`;
-    if (dockRingFill) {
-      const circ = 47.12;
-      dockRingFill.style.strokeDashoffset = String((circ * (1 - pct / 100)).toFixed(2));
-    }
 
     const headings = [...docEl.querySelectorAll('h1[id]:not(.is-deduped-h1), h2[id], h3[id]')].filter(
       (h) => h.offsetParent !== null
@@ -943,32 +898,9 @@
       }
     }
     const activeId = activeHeading?.id || '';
-    if (dockChapterLabel) {
-      let labelText = '';
-      if (activeHeading && window.scrollY > 80) {
-        const titleNode = activeHeading.querySelector('.h2-title');
-        labelText = titleNode
-          ? titleNode.textContent.trim()
-          : [...activeHeading.childNodes]
-              .filter((n) => n.nodeType === Node.TEXT_NODE || (n.nodeType === Node.ELEMENT_NODE && !n.classList.contains('section-toggle-icon') && !n.classList.contains('section-folded-pill') && !n.classList.contains('h2-badge')))
-              .map((n) => n.textContent || '')
-              .join('')
-              .trim();
-      }
-      if (!labelText) {
-        labelText = state.renderedTitle || 'Outline';
-      }
-      dockChapterLabel.textContent = labelText;
-    }
     for (const li of tocList.querySelectorAll('.toc-item')) {
       const a = li.querySelector('a');
       li.classList.toggle('is-active', Boolean(activeId && a?.getAttribute('href') === `#${activeId}`));
-    }
-    if (marginTocList) {
-      for (const li of marginTocList.querySelectorAll('.margin-toc-item')) {
-        const a = li.querySelector('a');
-        li.classList.toggle('is-active', Boolean(activeId && a?.getAttribute('href') === `#${activeId}`));
-      }
     }
   }
 
@@ -2208,7 +2140,6 @@
 
   function buildOutline(root) {
     tocList.innerHTML = '';
-    if (marginTocList) marginTocList.innerHTML = '';
     const seen = new Map();
     const headings = [...root.querySelectorAll('h1:not(.is-deduped-h1), h2, h3')];
     if (!headings.length) {
@@ -2216,15 +2147,8 @@
       li.className = 'toc-empty';
       li.textContent = 'No headings in this document.';
       tocList.appendChild(li);
-      marginToc?.classList.add('hidden');
-      readerShell?.classList.remove('has-margin-toc');
       return;
     }
-
-    const marginHeadings = headings.filter((h) => h.tagName === 'H2' || h.tagName === 'H3');
-    const showMargin = marginHeadings.length >= 2 && !state.editing;
-    marginToc?.classList.toggle('hidden', !showMargin);
-    readerShell?.classList.toggle('has-margin-toc', showMargin);
 
     for (const h of headings) {
       const raw = (h.textContent || '').trim();
@@ -2235,7 +2159,12 @@
       const id = count === 0 ? base : `${base}-${count}`;
       h.id = id;
 
-      const jumpHandler = (e) => {
+      const li = document.createElement('li');
+      li.className = `toc-item lvl-${h.tagName[1]}`;
+      const a = document.createElement('a');
+      a.href = `#${id}`;
+      a.textContent = raw;
+      a.addEventListener('click', (e) => {
         e.preventDefault();
         if (h.classList.contains('is-collapsible') && h.classList.contains('is-collapsed')) {
           const body = h.nextElementSibling;
@@ -2247,27 +2176,9 @@
         ensureElementVisible(h);
         h.scrollIntoView({ behavior: 'smooth', block: 'start' });
         if (window.innerWidth < 680) setTocOpen(false);
-      };
-
-      const li = document.createElement('li');
-      li.className = `toc-item lvl-${h.tagName[1]}`;
-      const a = document.createElement('a');
-      a.href = `#${id}`;
-      a.textContent = raw;
-      a.addEventListener('click', jumpHandler);
+      });
       li.appendChild(a);
       tocList.appendChild(li);
-
-      if (showMargin && marginTocList && (h.tagName === 'H2' || h.tagName === 'H3')) {
-        const mli = document.createElement('li');
-        mli.className = `margin-toc-item lvl-${h.tagName[1]}`;
-        const ma = document.createElement('a');
-        ma.href = `#${id}`;
-        ma.textContent = raw.replace(/^\d{1,2}\s*(?:\.|\)|:|—|–|-)\s+/, '');
-        ma.addEventListener('click', jumpHandler);
-        mli.appendChild(ma);
-        marginTocList.appendChild(mli);
-      }
     }
   }
 
@@ -2721,9 +2632,6 @@
     sourceTextarea.readOnly = !isDisk;
     docEl.classList.add('hidden');
     frontmatterCard.classList.add('hidden');
-    readingDock?.classList.add('hidden');
-    marginToc?.classList.add('hidden');
-    readerShell?.classList.remove('has-margin-toc');
     editorShell.classList.remove('hidden');
     sourceTextarea.focus();
   }
@@ -2733,11 +2641,6 @@
     editorShell.classList.add('hidden');
     docEl.classList.remove('hidden');
     if (frontmatterCard.innerHTML) frontmatterCard.classList.remove('hidden');
-    if (docEl.innerHTML) readingDock?.classList.remove('hidden');
-    if (marginTocList && marginTocList.children.length >= 2) {
-      marginToc?.classList.remove('hidden');
-      readerShell?.classList.add('has-margin-toc');
-    }
   }
 
   async function saveEditedSource() {
@@ -2918,7 +2821,6 @@
     state.renderedContent = content;
     state.renderedTitle = fmTitle || title;
     state.renderedBadge = badge;
-    readingDock?.classList.remove('hidden');
     const targetY = preserveScroll ? scrollY : loadScrollPos(state.currentDocKey);
     window.scrollTo(0, targetY);
     updateScrollUi();
@@ -2927,14 +2829,10 @@
   function showEmptyState() {
     docMeta.classList.add('hidden');
     frontmatterCard.classList.add('hidden');
-    readingDock?.classList.add('hidden');
-    marginToc?.classList.add('hidden');
-    readerShell?.classList.remove('has-margin-toc');
     docEl.innerHTML = '';
     tocList.innerHTML = '<li class="toc-empty">No headings in this document.</li>';
     emptyState.classList.remove('hidden');
     readProgress.style.width = '0%';
-    if (dockRingFill) dockRingFill.style.strokeDashoffset = '47.12';
   }
 
   // ---------- File Selector & Loading ----------

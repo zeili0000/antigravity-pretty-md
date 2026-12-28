@@ -30,13 +30,11 @@ html[data-reader-theme="my-theme"] {
   --pm-h3: #83d4b5;
   --pm-h4: #a5a399;
 
-  /* Borders, tactile grain, dock & shadows */
+  /* Borders, tactile grain & shadows */
   --pm-border: #353531;
   --pm-border-strong: #474741;
   --pm-surface-rim: rgba(255, 255, 255, 0.05);
   --pm-grain-opacity: 0.025;
-  --pm-dock-bg: rgba(39, 39, 36, 0.94);
-  --pm-dock-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
 
   /* Code, quotes, highlights, shadows */
   --pm-inline-code-bg: #2c2f2c;
