@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-reader-theme="studio-light" data-font="crisp" data-width="normal">
+<html lang="en" data-reader-theme="atelier-print" data-font="auto" data-width="normal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -61,9 +61,10 @@
       <div class="settings-section">
         <div class="settings-label">Typography &amp; Size</div>
         <div class="typo-row">
-          <div class="seg-group seg-group-3" role="group" aria-label="Typography">
+          <div class="seg-group seg-group-4" role="group" aria-label="Typography">
+            <button id="font-auto-btn" type="button" class="seg-btn">Auto</button>
             <button id="font-crisp-btn" type="button" class="seg-btn">Crisp</button>
-            <button id="font-editorial-btn" type="button" class="seg-btn">Editorial</button>
+            <button id="font-editorial-btn" type="button" class="seg-btn">Serif</button>
             <button id="font-lab-btn" type="button" class="seg-btn">Lab</button>
           </div>
           <div class="size-stepper" role="group" aria-label="Font size">
@@ -144,38 +145,48 @@
 
     <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-    <main id="reader" class="reader">
-      <div id="doc-meta" class="doc-meta hidden">
-        <span class="meta-source">
-          <span class="meta-dot" aria-hidden="true"></span>
-          <span id="meta-badge" class="meta-badge"></span>
-        </span>
-        <span id="meta-name" class="meta-name"></span>
-        <span id="meta-stats" class="meta-stats"></span>
-      </div>
-
-      <header id="frontmatter-card" class="frontmatter-card hidden"></header>
-
-      <section id="empty-state" class="empty-state hidden">
-        <h2>No Markdown files yet in this view</h2>
-        <p>Ask Antigravity to write a Markdown artifact, press <kbd>Ctrl+K</kbd> to browse past docs, or drag and drop any downloaded <code>.md</code> file right onto this panel.</p>
-        <button id="empty-open-btn" type="button" class="btn btn-primary">Open local .md file</button>
-      </section>
-
-      <section id="editor-shell" class="editor-shell hidden" aria-label="Raw Markdown Editor">
-        <div class="editor-bar">
-          <span id="edit-file-label" class="editor-label">Source</span>
-          <span id="edit-status" class="editor-status"></span>
-          <div class="editor-actions">
-            <button id="edit-cancel-btn" type="button" class="btn">Back to Reader</button>
-            <button id="edit-save-btn" type="button" class="btn btn-primary">Save <kbd>Ctrl+S</kbd></button>
-          </div>
+    <div id="reader-shell" class="reader-shell">
+      <aside id="margin-toc" class="margin-toc hidden" aria-label="On this page">
+        <div class="margin-toc-head">
+          <span class="margin-toc-title">Contents</span>
+          <span id="margin-toc-pct" class="margin-toc-pct">0%</span>
         </div>
-        <textarea id="source-textarea" class="source-textarea" spellcheck="false"></textarea>
-      </section>
+        <ul id="margin-toc-list" class="margin-toc-list"></ul>
+      </aside>
 
-      <article id="doc" class="doc"></article>
-    </main>
+      <main id="reader" class="reader">
+        <div id="doc-meta" class="doc-meta hidden">
+          <span class="meta-source">
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span id="meta-badge" class="meta-badge"></span>
+          </span>
+          <span id="meta-name" class="meta-name"></span>
+          <span id="meta-stats" class="meta-stats"></span>
+        </div>
+
+        <header id="frontmatter-card" class="frontmatter-card hidden"></header>
+
+        <section id="empty-state" class="empty-state hidden">
+          <h2>No Markdown files yet in this view</h2>
+          <p>Ask Antigravity to write a Markdown artifact, press <kbd>Ctrl+K</kbd> to browse past docs, or drag and drop any downloaded <code>.md</code> file right onto this panel.</p>
+          <button id="empty-open-btn" type="button" class="btn btn-primary">Open local .md file</button>
+        </section>
+
+        <section id="editor-shell" class="editor-shell hidden" aria-label="Raw Markdown Editor">
+          <div class="editor-bar">
+            <span id="edit-file-label" class="editor-label">Source</span>
+            <span id="edit-status" class="editor-status"></span>
+            <div class="editor-actions">
+              <button id="edit-cancel-btn" type="button" class="btn">Back to Reader</button>
+              <button id="edit-save-btn" type="button" class="btn btn-primary">Save <kbd>Ctrl+S</kbd></button>
+            </div>
+          </div>
+          <textarea id="source-textarea" class="source-textarea" spellcheck="false"></textarea>
+        </section>
+
+        <article id="doc" class="doc"></article>
+      </main>
+    </div>
 
     <nav id="reading-dock" class="reading-dock hidden" aria-label="Reading controls">
       <button id="dock-toc-btn" type="button" class="dock-chapter-btn" aria-expanded="false" aria-controls="toc-drawer" title="Toggle Outline">
@@ -186,8 +197,9 @@
         <span id="dock-chapter-label" class="dock-chapter-label">Outline</span>
       </button>
       <span class="dock-sep" aria-hidden="true"></span>
-      <button id="dock-theme-btn" type="button" class="dock-icon-btn" title="Switch theme" aria-label="Switch theme">
+      <button id="dock-theme-btn" type="button" class="dock-theme-btn" title="Switch theme" aria-label="Switch theme">
         <span id="dock-theme-icon" class="dock-theme-icon" aria-hidden="true"></span>
+        <span id="dock-theme-label" class="dock-theme-label">Atelier</span>
       </button>
       <button id="dock-lib-btn" type="button" class="dock-icon-btn" title="All Docs Library (Ctrl+K)" aria-label="All Docs Library">
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">

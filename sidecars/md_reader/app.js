@@ -9,28 +9,29 @@
   const FOLD_KEY_PREFIX = 'pretty-md:folded:';
   const SCROLL_KEY_PREFIX = 'pretty-md:scroll:';
 
-  const VALID_THEMES = new Set(['studio-light', 'graphite-dark', 'matcha-riso']);
+  const VALID_THEMES = new Set(['atelier-print', 'swiss-manual', 'nocturne-lab', 'riso-play']);
   const LEGACY_THEME_MAP = {
-    ochre: 'studio-light',
-    'gruvbox-dark': 'graphite-dark',
-    'catppuccin-mocha': 'graphite-dark',
+    ochre: 'atelier-print',
+    'studio-light': 'atelier-print',
+    'gruvbox-dark': 'nocturne-lab',
+    'catppuccin-mocha': 'nocturne-lab',
+    'graphite-dark': 'nocturne-lab',
+    'matcha-riso': 'riso-play',
   };
 
   function resolveInitialTheme() {
     const saved = localStorage.getItem(THEME_KEY);
-    if (!saved) return 'studio-light';
+    if (!saved) return 'atelier-print';
     if (VALID_THEMES.has(saved)) return saved;
     if (LEGACY_THEME_MAP[saved]) return LEGACY_THEME_MAP[saved];
     if (saved.startsWith('custom:') && saved.length > 7) return saved;
-    return 'studio-light';
+    return 'atelier-print';
   }
 
   function resolveInitialFont() {
     const saved = localStorage.getItem(FONT_KEY);
-    if (saved === 'crisp' || saved === 'editorial' || saved === 'lab') return saved;
-    if (saved === 'serif') return 'editorial';
-    if (saved === 'sans') return 'crisp';
-    return 'crisp';
+    if (saved === 'auto' || saved === 'crisp' || saved === 'editorial' || saved === 'lab') return saved;
+    return 'auto';
   }
 
   function resolveInitialScale() {
@@ -54,6 +55,7 @@
   const settingsPopover = $('settings-popover');
   const themeSwatches = $('theme-swatches');
   const addThemeBtn = $('add-theme-btn');
+  const fontAutoBtn = $('font-auto-btn');
   const fontCrispBtn = $('font-crisp-btn');
   const fontEditorialBtn = $('font-editorial-btn');
   const fontLabBtn = $('font-lab-btn');
@@ -124,12 +126,18 @@
   const mermaidZoomFit = $('mermaid-zoom-fit');
   const mermaidModalClose = $('mermaid-modal-close');
 
+  const readerShell = $('reader-shell');
+  const marginToc = $('margin-toc');
+  const marginTocList = $('margin-toc-list');
+  const marginTocPct = $('margin-toc-pct');
+
   const readingDock = $('reading-dock');
   const dockTocBtn = $('dock-toc-btn');
   const dockRingFill = $('dock-ring-fill');
   const dockChapterLabel = $('dock-chapter-label');
   const dockThemeBtn = $('dock-theme-btn');
   const dockThemeIcon = $('dock-theme-icon');
+  const dockThemeLabel = $('dock-theme-label');
   const dockLibBtn = $('dock-lib-btn');
   const dockSettingsBtn = $('dock-settings-btn');
 
@@ -244,10 +252,10 @@
   }
 
   function isDarkBackground() {
-    if (state.theme === 'graphite-dark') return true;
+    if (state.theme === 'nocturne-lab') return true;
     if (VALID_THEMES.has(state.theme)) return false;
     const probe = document.createElement('span');
-    probe.style.cssText = 'position:absolute;visibility:hidden;color:var(--pm-bg, #f2f1ec)';
+    probe.style.cssText = 'position:absolute;visibility:hidden;color:var(--pm-bg, #faf8f2)';
     document.documentElement.appendChild(probe);
     const c = getComputedStyle(probe).color;
     probe.remove();
@@ -336,49 +344,68 @@
 
   const BUILTIN_THEMES = [
     {
-      value: 'studio-light',
-      label: 'Paper Studio',
-      note: 'Warm paper, cobalt & coral',
-      bg: '#f2f1ec',
-      surface: '#faf9f5',
-      fg: '#17191f',
-      accent: '#1c4ed8',
-      accent2: '#d94e2a',
+      value: 'atelier-print',
+      short: 'Atelier',
+      label: 'Atelier Print',
+      note: 'Ivory sheet, drop cap, serif',
+      bg: '#faf8f2',
+      surface: '#e4e0d5',
+      fg: '#151412',
+      accent: '#d43c1f',
+      accent2: '#1c42b8',
     },
     {
-      value: 'graphite-dark',
-      label: 'Warm Graphite',
-      note: 'Matte charcoal, mint & honey',
-      bg: '#1f1f1d',
-      surface: '#272724',
-      fg: '#ebe9e2',
-      accent: '#5cc9a0',
-      accent2: '#e8a45c',
+      value: 'swiss-manual',
+      short: 'Swiss',
+      label: 'Swiss Field Manual',
+      note: 'Dot-grid, spec box, 3D keys',
+      bg: '#eceef0',
+      surface: '#121418',
+      fg: '#121418',
+      accent: '#ff4d00',
+      accent2: '#0052ff',
     },
     {
-      value: 'matcha-riso',
-      label: 'Matcha Riso',
-      note: 'Dimmed sage, pine & coral',
-      bg: '#e3e7de',
-      surface: '#edf0e8',
-      fg: '#17211c',
-      accent: '#146b63',
-      accent2: '#d44727',
+      value: 'nocturne-lab',
+      short: 'Nocturne',
+      label: 'Nocturne Lab',
+      note: 'Lamp-lit matte dark, gold/mint',
+      bg: '#171715',
+      surface: '#20201d',
+      fg: '#eeece4',
+      accent: '#5cd6a9',
+      accent2: '#e5b567',
+    },
+    {
+      value: 'riso-play',
+      short: 'Riso',
+      label: 'Riso Expressive',
+      note: 'Sage poster, wonky Fraunces',
+      bg: '#dce2d5',
+      surface: '#f4f2e8',
+      fg: '#132028',
+      accent: '#0f7465',
+      accent2: '#e2432f',
     },
   ];
 
   const DOCK_THEME_ICONS = {
-    'studio-light': '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3.2" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>',
-    'graphite-dark': '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M12.8 9.6A5.2 5.2 0 0 1 6.4 3.2a5.4 5.4 0 1 0 6.4 6.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
-    'matcha-riso': '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M13 3c-4.5.3-8.5 2.7-9.2 8.2C7.8 11 12.2 8.8 13 3Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path d="M3.2 12.8c2-2 4.6-3.7 7.6-5.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>',
+    'atelier-print': '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 2.5h10v11H3z" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
+    'swiss-manual': '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2.5" y="2.5" width="4.5" height="4.5" fill="currentColor"/><rect x="9" y="2.5" width="4.5" height="4.5" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="9" width="4.5" height="4.5" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="9" width="4.5" height="4.5" fill="#ff4d00"/></svg>',
+    'nocturne-lab': '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M12.8 9.6A5.2 5.2 0 0 1 6.4 3.2a5.4 5.4 0 1 0 6.4 6.4Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/></svg>',
+    'riso-play': '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="6.2" cy="8" r="3.6" fill="#e2432f" fill-opacity="0.85"/><circle cx="9.8" cy="8" r="3.6" fill="#0f7465" fill-opacity="0.85"/></svg>',
   };
 
   function syncDockThemeIcon() {
-    if (!dockThemeIcon) return;
-    dockThemeIcon.innerHTML = DOCK_THEME_ICONS[state.theme] || DOCK_THEME_ICONS['studio-light'];
+    if (dockThemeIcon) {
+      dockThemeIcon.innerHTML = DOCK_THEME_ICONS[state.theme] || DOCK_THEME_ICONS['atelier-print'];
+    }
     const current = BUILTIN_THEMES.find((t) => t.value === state.theme);
     const nextIdx = BUILTIN_THEMES.findIndex((t) => t.value === state.theme);
     const next = BUILTIN_THEMES[(nextIdx + 1) % BUILTIN_THEMES.length];
+    if (dockThemeLabel) {
+      dockThemeLabel.textContent = current?.short || 'Theme';
+    }
     if (dockThemeBtn) {
       dockThemeBtn.title = `Theme: ${current?.label || state.theme} — click for ${next.label}`;
     }
@@ -491,7 +518,7 @@
     }
 
     customThemeStyle.textContent = '';
-    const resolved = VALID_THEMES.has(theme) ? theme : (LEGACY_THEME_MAP[theme] || 'studio-light');
+    const resolved = VALID_THEMES.has(theme) ? theme : (LEGACY_THEME_MAP[theme] || 'atelier-print');
     state.theme = resolved;
     localStorage.setItem(THEME_KEY, state.theme);
     document.documentElement.dataset.readerTheme = state.theme;
@@ -503,7 +530,10 @@
   }
 
   function applyFont(font) {
-    const valid = font === 'editorial' || font === 'lab' ? font : (font === 'serif' ? 'editorial' : 'crisp');
+    const valid =
+      font === 'auto' || font === 'crisp' || font === 'editorial' || font === 'lab'
+        ? font
+        : 'auto';
     state.font = valid;
     localStorage.setItem(FONT_KEY, state.font);
     document.documentElement.dataset.font = state.font;
@@ -512,6 +542,7 @@
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-pressed', String(active));
     };
+    setBtn(fontAutoBtn, valid === 'auto');
     setBtn(fontCrispBtn, valid === 'crisp');
     setBtn(fontEditorialBtn, valid === 'editorial');
     setBtn(fontLabBtn, valid === 'lab');
@@ -621,6 +652,7 @@
     reader.readAsText(file);
   });
 
+  fontAutoBtn?.addEventListener('click', () => applyFont('auto'));
   fontCrispBtn.addEventListener('click', () => applyFont('crisp'));
   fontEditorialBtn.addEventListener('click', () => applyFont('editorial'));
   fontLabBtn.addEventListener('click', () => applyFont('lab'));
@@ -762,7 +794,9 @@
   function enhanceCollapsibleSections(root, docKey) {
     const foldedSet = loadFoldedIds(docKey);
     const h2s = [...root.querySelectorAll('h2')];
+    let seq = 0;
     for (const h2 of h2s) {
+      seq += 1;
       const body = document.createElement('div');
       body.className = 'section-body';
       const inner = document.createElement('div');
@@ -774,6 +808,27 @@
         toWrap.push(cur);
         cur = cur.nextElementSibling;
       }
+
+      // Extract leading numeric prefix (e.g. "4. Title" or "02 — Title") cleanly into .h2-badge
+      let badgeNum = String(seq).padStart(2, '0');
+      const firstChild = h2.firstChild;
+      if (firstChild && firstChild.nodeType === Node.TEXT_NODE) {
+        const m = firstChild.textContent.match(/^\s*(\d{1,2})\s*(?:\.|\)|:|—|–|-)\s+/);
+        if (m) {
+          badgeNum = m[1].padStart(2, '0');
+          firstChild.textContent = firstChild.textContent.slice(m[0].length);
+        }
+      }
+      const titleWrap = document.createElement('span');
+      titleWrap.className = 'h2-title';
+      while (h2.firstChild) titleWrap.appendChild(h2.firstChild);
+      const badgeEl = document.createElement('span');
+      badgeEl.className = 'h2-badge';
+      badgeEl.setAttribute('aria-hidden', 'true');
+      badgeEl.textContent = badgeNum;
+      h2.appendChild(badgeEl);
+      h2.appendChild(titleWrap);
+
       if (!toWrap.length) continue;
 
       h2.parentNode.insertBefore(body, toWrap[0]);
@@ -782,7 +837,7 @@
       h2.classList.add('is-collapsible');
       const pill = document.createElement('span');
       pill.className = 'section-folded-pill';
-      pill.textContent = 'folded';
+      pill.textContent = `${toWrap.length} ${toWrap.length === 1 ? 'block' : 'blocks'}`;
       const chev = document.createElement('span');
       chev.className = 'section-toggle-icon';
       chev.setAttribute('aria-hidden', 'true');
@@ -864,11 +919,13 @@
     if (state.editing || !docEl.innerHTML) {
       readProgress.style.width = '0%';
       if (dockRingFill) dockRingFill.style.strokeDashoffset = '47.12';
+      if (marginTocPct) marginTocPct.textContent = '0%';
       return;
     }
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const pct = maxScroll > 20 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
     readProgress.style.width = `${pct.toFixed(1)}%`;
+    if (marginTocPct) marginTocPct.textContent = `${Math.round(pct)}%`;
     if (dockRingFill) {
       const circ = 47.12;
       dockRingFill.style.strokeDashoffset = String((circ * (1 - pct / 100)).toFixed(2));
@@ -889,11 +946,14 @@
     if (dockChapterLabel) {
       let labelText = '';
       if (activeHeading && window.scrollY > 80) {
-        labelText = [...activeHeading.childNodes]
-          .filter((n) => n.nodeType === Node.TEXT_NODE || (n.nodeType === Node.ELEMENT_NODE && !n.classList.contains('section-toggle-icon') && !n.classList.contains('section-folded-pill')))
-          .map((n) => n.textContent || '')
-          .join('')
-          .trim();
+        const titleNode = activeHeading.querySelector('.h2-title');
+        labelText = titleNode
+          ? titleNode.textContent.trim()
+          : [...activeHeading.childNodes]
+              .filter((n) => n.nodeType === Node.TEXT_NODE || (n.nodeType === Node.ELEMENT_NODE && !n.classList.contains('section-toggle-icon') && !n.classList.contains('section-folded-pill') && !n.classList.contains('h2-badge')))
+              .map((n) => n.textContent || '')
+              .join('')
+              .trim();
       }
       if (!labelText) {
         labelText = state.renderedTitle || 'Outline';
@@ -903,6 +963,12 @@
     for (const li of tocList.querySelectorAll('.toc-item')) {
       const a = li.querySelector('a');
       li.classList.toggle('is-active', Boolean(activeId && a?.getAttribute('href') === `#${activeId}`));
+    }
+    if (marginTocList) {
+      for (const li of marginTocList.querySelectorAll('.margin-toc-item')) {
+        const a = li.querySelector('a');
+        li.classList.toggle('is-active', Boolean(activeId && a?.getAttribute('href') === `#${activeId}`));
+      }
     }
   }
 
@@ -2142,6 +2208,7 @@
 
   function buildOutline(root) {
     tocList.innerHTML = '';
+    if (marginTocList) marginTocList.innerHTML = '';
     const seen = new Map();
     const headings = [...root.querySelectorAll('h1:not(.is-deduped-h1), h2, h3')];
     if (!headings.length) {
@@ -2149,8 +2216,15 @@
       li.className = 'toc-empty';
       li.textContent = 'No headings in this document.';
       tocList.appendChild(li);
+      marginToc?.classList.add('hidden');
+      readerShell?.classList.remove('has-margin-toc');
       return;
     }
+
+    const marginHeadings = headings.filter((h) => h.tagName === 'H2' || h.tagName === 'H3');
+    const showMargin = marginHeadings.length >= 2 && !state.editing;
+    marginToc?.classList.toggle('hidden', !showMargin);
+    readerShell?.classList.toggle('has-margin-toc', showMargin);
 
     for (const h of headings) {
       const raw = (h.textContent || '').trim();
@@ -2161,12 +2235,7 @@
       const id = count === 0 ? base : `${base}-${count}`;
       h.id = id;
 
-      const li = document.createElement('li');
-      li.className = `toc-item lvl-${h.tagName[1]}`;
-      const a = document.createElement('a');
-      a.href = `#${id}`;
-      a.textContent = raw;
-      a.addEventListener('click', (e) => {
+      const jumpHandler = (e) => {
         e.preventDefault();
         if (h.classList.contains('is-collapsible') && h.classList.contains('is-collapsed')) {
           const body = h.nextElementSibling;
@@ -2178,9 +2247,27 @@
         ensureElementVisible(h);
         h.scrollIntoView({ behavior: 'smooth', block: 'start' });
         if (window.innerWidth < 680) setTocOpen(false);
-      });
+      };
+
+      const li = document.createElement('li');
+      li.className = `toc-item lvl-${h.tagName[1]}`;
+      const a = document.createElement('a');
+      a.href = `#${id}`;
+      a.textContent = raw;
+      a.addEventListener('click', jumpHandler);
       li.appendChild(a);
       tocList.appendChild(li);
+
+      if (showMargin && marginTocList && (h.tagName === 'H2' || h.tagName === 'H3')) {
+        const mli = document.createElement('li');
+        mli.className = `margin-toc-item lvl-${h.tagName[1]}`;
+        const ma = document.createElement('a');
+        ma.href = `#${id}`;
+        ma.textContent = raw.replace(/^\d{1,2}\s*(?:\.|\)|:|—|–|-)\s+/, '');
+        ma.addEventListener('click', jumpHandler);
+        mli.appendChild(ma);
+        marginTocList.appendChild(mli);
+      }
     }
   }
 
@@ -2635,6 +2722,8 @@
     docEl.classList.add('hidden');
     frontmatterCard.classList.add('hidden');
     readingDock?.classList.add('hidden');
+    marginToc?.classList.add('hidden');
+    readerShell?.classList.remove('has-margin-toc');
     editorShell.classList.remove('hidden');
     sourceTextarea.focus();
   }
@@ -2645,6 +2734,10 @@
     docEl.classList.remove('hidden');
     if (frontmatterCard.innerHTML) frontmatterCard.classList.remove('hidden');
     if (docEl.innerHTML) readingDock?.classList.remove('hidden');
+    if (marginTocList && marginTocList.children.length >= 2) {
+      marginToc?.classList.remove('hidden');
+      readerShell?.classList.add('has-margin-toc');
+    }
   }
 
   async function saveEditedSource() {
@@ -2798,6 +2891,17 @@
       firstEl.classList.add('is-deduped-h1');
     }
 
+    // Smart Drop Cap only on a true opening prose paragraph right after the masthead/deduped H1
+    const openingEl = firstEl?.classList.contains('is-deduped-h1') ? firstEl.nextElementSibling : firstEl;
+    if (openingEl?.tagName === 'P') {
+      const proseText = (openingEl.textContent || '').trim();
+      const firstNode = openingEl.firstChild;
+      const startsWithCode = firstNode?.nodeType === Node.ELEMENT_NODE && firstNode.tagName === 'CODE';
+      if (proseText.length >= 90 && /^[A-ZÄÖÜ]/.test(proseText) && !startsWithCode) {
+        openingEl.classList.add('has-dropcap');
+      }
+    }
+
     appendFootnotesSection(docEl, footnotes);
     transformCallouts(docEl);
     enhanceChecklists(docEl, state.currentDocKey);
@@ -2824,6 +2928,8 @@
     docMeta.classList.add('hidden');
     frontmatterCard.classList.add('hidden');
     readingDock?.classList.add('hidden');
+    marginToc?.classList.add('hidden');
+    readerShell?.classList.remove('has-margin-toc');
     docEl.innerHTML = '';
     tocList.innerHTML = '<li class="toc-empty">No headings in this document.</li>';
     emptyState.classList.remove('hidden');
